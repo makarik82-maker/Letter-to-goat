@@ -57,9 +57,9 @@ button,input{font:inherit;color:inherit}
 .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>")}
 
-.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.app{height:100dvh;display:flex;flex-direction:column}
 
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;
+.topbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:.7rem;
   height:3.3rem;padding:0 clamp(.8rem,2vw,1.4rem);border-bottom:1px solid var(--line);
   background:linear-gradient(180deg,rgba(10,5,18,.92),rgba(10,5,18,.6));
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
@@ -93,7 +93,7 @@ button,input{font:inherit;color:inherit}
 #soundBtn[aria-pressed="false"] .ico-on{display:none}
 #soundBtn[aria-pressed="false"] .ico-off{display:inline}
 
-.stage{min-height:0;overflow-y:auto;overflow-x:hidden;display:grid;gap:.85rem;
+.stage{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;display:grid;gap:.85rem;
   padding:.85rem clamp(.8rem,2vw,1.4rem);align-content:start}
 
 .poster{display:grid;gap:.7rem}
@@ -172,12 +172,60 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
 .done-note{margin:.7rem 0;color:var(--mist);font-size:.78rem}
 .done-actions{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
 
-.foot{display:flex;align-items:center;justify-content:space-between;gap:.8rem;
-  padding:.5rem clamp(.8rem,2vw,1.4rem) calc(.5rem + env(safe-area-inset-bottom));
-  border-top:1px solid var(--line);color:var(--mute);font-size:.68rem}
-.foot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.foot a{color:var(--mist);text-decoration:none;border-bottom:1px dotted var(--line2);padding-bottom:1px;flex:0 0 auto}
-.foot a:hover{color:var(--a3);border-color:var(--a3)}
+/* ---------- нижняя зона: снежное пастбище и коза ---------- */
+.meadow{position:relative;flex:1 1 auto;min-height:4.6rem;max-height:20rem;overflow:hidden;
+  border-top:1px solid var(--line);
+  background:
+    radial-gradient(60% 90% at 20% 100%,rgba(70,216,255,.07),transparent 70%),
+    radial-gradient(50% 80% at 80% 100%,rgba(255,79,216,.06),transparent 70%),
+    linear-gradient(180deg,transparent 40%,rgba(255,244,230,.05))}
+.ground{position:absolute;left:-4%;right:-4%;bottom:0;height:42%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,244,230,.13),rgba(255,244,230,.03));
+  border-top:1px solid rgba(255,244,230,.16);
+  border-radius:50% 50% 0 0 / 1.4rem 1.4rem 0 0}
+.ground::after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,244,230,.35) 1px,transparent 1.4px);
+  background-size:2.2rem 1.5rem}
+.firs{position:absolute;left:0;right:0;bottom:0;width:100%;height:78%;opacity:.55;pointer-events:none;z-index:1}
+.lights{position:absolute;left:0;right:0;top:0;height:2rem;pointer-events:none;z-index:2}
+.lights i{position:absolute;width:.42rem;height:.42rem;border-radius:50%;animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.3;transform:scale(.85)}45%{opacity:1;transform:scale(1.2)}}
+.tagline{position:absolute;left:1rem;bottom:.45rem;font-size:.66rem;color:var(--mute);pointer-events:none;z-index:2}
+
+.goat{position:absolute;left:0;top:0;width:clamp(4rem,10dvh,6rem);z-index:3;cursor:pointer;
+  pointer-events:auto;will-change:transform;-webkit-tap-highlight-color:transparent;outline:none}
+.goat:focus-visible .goat-svg{filter:drop-shadow(0 0 .7rem var(--a3))}
+.goat-hop{position:relative}
+.goat-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 .5rem .8rem rgba(0,0,0,.55))}
+.goat .leg{transform-origin:50% 8%}
+.goat.walking .l1,.goat.walking .l4{animation:stepA .46s ease-in-out infinite}
+.goat.walking .l2,.goat.walking .l3{animation:stepB .46s ease-in-out infinite}
+.goat.walking .goat-svg{animation:bob .46s ease-in-out infinite}
+.goat.dashing .l1,.goat.dashing .l4{animation:stepA .24s ease-in-out infinite}
+.goat.dashing .l2,.goat.dashing .l3{animation:stepB .24s ease-in-out infinite}
+.goat.dashing .goat-hop{animation:hop .3s ease-in-out infinite}
+.goat.jump .goat-hop{animation:jump .55s cubic-bezier(.2,.9,.3,1.3)}
+.goat .scarf-end{transform-origin:8% 20%;animation:flutter 1.1s ease-in-out infinite}
+.goat .bulb{animation:blink 1.6s ease-in-out infinite}
+.goat .bulb.b2{animation-delay:.4s}
+.goat .bulb.b3{animation-delay:.8s}
+.goat .bell{transform-origin:50% 0;animation:swing 1.4s ease-in-out infinite}
+@keyframes stepA{0%,100%{transform:rotate(15deg)}50%{transform:rotate(-15deg)}}
+@keyframes stepB{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(15deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.14rem)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-.5rem)}}
+@keyframes jump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-1.5rem) scale(1.06,.94)}
+  60%{transform:translateY(0) scale(.96,1.05)}80%{transform:translateY(-.4rem) scale(1)}100%{transform:translateY(0) scale(1)}}
+@keyframes flutter{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-7deg)}}
+@keyframes swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.baa{position:absolute;top:-1.5rem;right:-.6rem;padding:.22rem .55rem;border-radius:.7rem .7rem .7rem .1rem;
+  background:var(--cream);color:var(--n800);font-family:var(--fd);font-size:.68rem;font-weight:800;
+  transform:scale(.4) rotate(-8deg);opacity:0;pointer-events:none;white-space:nowrap;
+  transition:transform .22s cubic-bezier(.2,.9,.3,1.5),opacity .18s}
+.baa.show{transform:scale(1) rotate(-6deg);opacity:1}
+.spark{position:absolute;width:.36rem;height:.36rem;border-radius:50%;z-index:4;pointer-events:none;
+  animation:spark .62s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
 
 .toasts{position:fixed;left:50%;bottom:3.4rem;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;
   gap:.4rem;align-items:center;pointer-events:none;width:min(30rem,94vw)}
@@ -194,7 +242,7 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
 /* широкий экран: постер слева, задача справа — всё в один экран */
 @media (min-width:880px){
   .stage{grid-template-columns:minmax(0,1.05fr) minmax(24rem,.95fr);align-content:center;
-    align-items:center;gap:clamp(1.2rem,3vw,3rem);padding:1.2rem clamp(1.2rem,3vw,2.6rem);overflow:hidden}
+    align-items:center;gap:clamp(1.2rem,3vw,3rem);padding:1.2rem clamp(1.2rem,3vw,2.6rem)}
   .poster{gap:1.1rem;align-content:center}
   .title{font-size:clamp(3rem,4.6vw,4.6rem)}
   .lead{font-size:1rem}
@@ -211,17 +259,19 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
   .plain{font-size:.95rem;padding:.8rem .9rem}
   .rule p{font-size:.8rem}
   .done-word{font-size:2rem}
+  .meadow{max-height:16rem}
+  .goat{width:clamp(5rem,12dvh,7.5rem)}
 }
 @media (max-height:620px){
   .lead-2{display:none}
   .rule{margin-top:.45rem;padding:.4rem .55rem}
   .stage{gap:.6rem;padding-top:.6rem;padding-bottom:.6rem}
   .title{font-size:2.3rem}
+  .meadow{min-height:3.8rem}
 }
 @media (max-width:340px){
   .counter-line em{display:none}
-  .foot span{display:none}
-  .foot{justify-content:flex-end}
+  .tagline{font-size:.6rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -244,382 +294,4 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
         <circle cx="21" cy="22" r="1.6" class="eye"/><circle cx="27" cy="22" r="1.6" class="eye"/>
         <path d="M24 32v7" class="beard"/>
       </svg>
-      <span class="brand-t">ПОЧТА КОЗЫ<i>ВСТРЕЧА 2027</i></span>
-    </a>
-    <button class="btn icon" id="soundBtn" type="button" aria-pressed="true" title="Звук включён — нажми, чтобы выключить всё">
-      <span class="ico-on">♪</span><span class="ico-off">✕</span><span class="sr">Звук</span>
-    </button>
-  </header>
-
-  <main class="stage">
-
-    <section class="poster">
-      <h1 class="title">Письмо <em>Козе</em></h1>
-      <p class="lead">Одно письмо на всех. От тебя — <b>одно слово</b>.<span class="lead-2"> Куда оно попадёт, не знает никто.</span></p>
-
-      <div class="counter" id="counter" aria-live="polite">
-        <div class="ring-wrap">
-          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="var(--a1)"/><stop offset=".5" stop-color="var(--a2)"/><stop offset="1" stop-color="var(--a3)"/>
-            </linearGradient></defs>
-            <circle cx="60" cy="60" r="52" class="ring-bg"/>
-            <circle cx="60" cy="60" r="52" class="ring-fg" id="guestRing" stroke="url(#rg)"/>
-          </svg>
-          <div class="ring-num"><b id="guestCount">0</b></div>
-        </div>
-        <div class="counter-meta">
-          <div class="counter-line"><span>из 37 слов</span><em id="guestState">ждём первое</em></div>
-          <div class="counter-line2">
-            <span class="pill soft" id="guestPill"><i class="dot"></i><span>локально</span></span>
-            <p id="guestSub">Коза ещё не получала слов</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" id="formCard">
-      <form id="wordForm" novalidate>
-        <div class="lbl-row">
-          <label class="lbl" for="word">Твоё слово</label>
-          <span class="lbl-hint">прилагательное · «какой?»</span>
-        </div>
-
-        <div class="input-wrap">
-          <input id="word" name="word" type="text" inputmode="text" autocomplete="off" autocapitalize="none"
-                 spellcheck="false" maxlength="24" placeholder="Введите слово" aria-describedby="wordMsg">
-          <span class="chars"><b id="chars">0</b>/22</span>
-        </div>
-        <p class="msg" id="wordMsg" role="status"></p>
-
-        <div class="chips" id="chips" aria-label="Примеры слов">
-          <span class="chips-l">пример</span>
-        </div>
-
-        <input id="name" name="name" type="text" autocomplete="given-name" maxlength="24"
-               placeholder="Имя — по желанию" class="plain" aria-label="Имя — по желанию">
-
-        <button class="btn primary big" id="submitBtn" type="submit" disabled>
-          <span class="btn-t">Отправить Козе</span><span class="btn-a">→</span>
-        </button>
-
-        <div class="rule">
-          <span class="rule-i">!</span>
-          <p>Слово должно быть таким, чтобы его не стыдно прочитать при бабушке.</p>
-        </div>
-      </form>
-    </section>
-
-    <section class="panel" id="doneCard" hidden>
-      <div class="done-top">
-        <span class="done-badge">№<b id="doneNum">—</b></span>
-        <div>
-          <h2>Коза забрала слово</h2>
-          <p class="done-word" id="doneWord">—</p>
-        </div>
-      </div>
-      <p class="done-note" id="doneNote">Твоё слово стоит под своим номером. В письме оно встанет ровно на это место — ведущий прочитает его вслух вместе со всеми.</p>
-      <div class="done-actions">
-        <button class="btn ghost" id="editBtn" type="button">Изменить слово</button>
-        <span class="pill soft" id="donePill"><i class="dot"></i><span>локально</span></span>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="foot">
-    <span>Коза упряма и лезет вверх по любому склону.</span>
-    <a href="admin.html">пульт ведущего</a>
-  </footer>
-</div>
-
-<div class="toasts" id="toasts" aria-live="polite"></div>
-<div class="confetti" id="confetti" aria-hidden="true"></div>
-
-<script>
-(function () {
-  'use strict';
-  var SLOTS = 37;
-  var LS_CFG = 'koza.config.v1', LS_WORDS = 'koza.words.v1', LS_ME = 'koza.guest.v1',
-      LS_QUEUE = 'koza.queue.v1', LS_SND = 'koza.sound.v1';
-  var $ = function (id) { return document.getElementById(id); };
-
-  function load(k, def) { try { var v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch (e) { return def; } }
-  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function uid() { return 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function debounce(fn, ms) { var t; return function () { var a = arguments, c = this; clearTimeout(t); t = setTimeout(function () { fn.apply(c, a); }, ms); }; }
-  function plural(n, a, b, c) { var m = n % 100, k = n % 10; return m > 10 && m < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c; }
-  function renumber(arr) { arr.forEach(function (w, i) { w.n = i + 1; }); return arr; }
-
-  var cfg = Object.assign({ endpoint: '', poll: 3000 }, load(LS_CFG, {}));
-  var words = [], online = true, busy = false, me = load(LS_ME, null), bc = null, lastCount = -1;
-
-  /* ---------- звук ---------- */
-  var Snd = {
-    ctx: null, master: null, enabled: load(LS_SND, true) !== false,
-    ensure: function () {
-      if (!this.ctx) {
-        var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-        try { this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.gain.value = this.enabled ? .5 : 0; this.master.connect(this.ctx.destination); } catch (e) { return; }
-      }
-      if (this.ctx.state === 'suspended') this.ctx.resume();
-    },
-    set: function (on) { this.enabled = on; save(LS_SND, on); if (this.master) this.master.gain.value = on ? .5 : 0; if (on) this.ensure(); },
-    note: function (f, at, dur, type, vol) {
-      var c = this.ctx, o = c.createOscillator(), g = c.createGain();
-      o.type = type || 'sine'; o.frequency.value = f;
-      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol || .3, at + .012);
-      g.gain.exponentialRampToValueAtTime(.0001, at + dur);
-      o.connect(g); g.connect(this.master); o.start(at); o.stop(at + dur + .03);
-    },
-    play: function (n) {
-      if (!this.enabled) return; this.ensure(); if (!this.ctx) return;
-      var t = this.ctx.currentTime + .01, self = this;
-      if (n === 'click') this.note(760, t, .07, 'triangle', .16);
-      else if (n === 'submit') { this.note(660, t, .16, 'triangle', .26); this.note(990, t + .09, .26, 'sine', .22); }
-      else if (n === 'arrive') { this.note(1320, t, .38, 'sine', .2); this.note(1760, t + .04, .3, 'sine', .12); }
-      else if (n === 'complete') [523, 659, 784, 1047, 1319].forEach(function (f, i) { self.note(f, t + i * .1, .55, 'triangle', .22); });
-      else if (n === 'error') this.note(200, t, .18, 'sawtooth', .16);
-    }
-  };
-  var sb = $('soundBtn');
-  function paintSnd() { sb.setAttribute('aria-pressed', Snd.enabled ? 'true' : 'false'); sb.title = Snd.enabled ? 'Звук включён — нажми, чтобы выключить всё' : 'Звук выключен'; }
-  paintSnd();
-  sb.addEventListener('click', function () { Snd.set(!Snd.enabled); paintSnd(); if (Snd.enabled) Snd.play('click'); });
-  var unlock = function () { Snd.ensure(); document.removeEventListener('pointerdown', unlock); document.removeEventListener('keydown', unlock); };
-  document.addEventListener('pointerdown', unlock); document.addEventListener('keydown', unlock);
-
-  /* ---------- снег ---------- */
-  var Snow = {
-    cv: $('snow'), ctx: null, parts: [], density: 64, w: 0, h: 0, dpr: 1, last: 0,
-    init: function () {
-      this.ctx = this.cv.getContext('2d');
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) this.density = 0;
-      this.resize(); var self = this;
-      window.addEventListener('resize', debounce(function () { self.resize(); }, 160));
-      this.last = performance.now();
-      requestAnimationFrame(function step(now) {
-        var dt = Math.min(64, now - self.last); self.last = now;
-        if (!document.hidden) self.frame(dt);
-        requestAnimationFrame(step);
-      });
-    },
-    resize: function () {
-      this.dpr = Math.min(2, window.devicePixelRatio || 1);
-      this.w = window.innerWidth; this.h = window.innerHeight;
-      this.cv.width = Math.floor(this.w * this.dpr); this.cv.height = Math.floor(this.h * this.dpr);
-      this.cv.style.width = this.w + 'px'; this.cv.style.height = this.h + 'px';
-      this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); this.sync();
-    },
-    sync: function () {
-      var cols = ['255,244,230', '70,216,255', '255,158,44', '255,79,216'];
-      while (this.parts.length < this.density) this.parts.push({
-        x: Math.random() * this.w, y: Math.random() * this.h, r: .8 + Math.random() * 2.6,
-        vy: 8 + Math.random() * 26, ph: Math.random() * 6.28, sw: .3 + Math.random() * .9,
-        a: .18 + Math.random() * .5, c: cols[Math.floor(Math.random() * cols.length)]
-      });
-      if (this.parts.length > this.density) this.parts.length = this.density;
-    },
-    frame: function (dt) {
-      var c = this.ctx; if (!c) return;
-      c.clearRect(0, 0, this.w, this.h);
-      if (!this.density) return;
-      var s = dt / 1000;
-      for (var i = 0; i < this.parts.length; i++) {
-        var p = this.parts[i];
-        p.y += p.vy * s; p.ph += s * p.sw; p.x += Math.sin(p.ph) * 12 * s;
-        if (p.y > this.h + 6) { p.y = -6; p.x = Math.random() * this.w; }
-        if (p.x < -8) p.x = this.w + 6; else if (p.x > this.w + 8) p.x = -6;
-        c.beginPath(); c.fillStyle = 'rgba(' + p.c + ',' + p.a + ')'; c.arc(p.x, p.y, p.r, 0, 6.2832); c.fill();
-      }
-    }
-  };
-  Snow.init();
-
-  /* ---------- тосты и конфетти ---------- */
-  function toast(msg, kind) {
-    var host = $('toasts'), t = document.createElement('div');
-    t.className = 'toast ' + (kind || '');
-    var s = document.createElement('span'); s.textContent = msg; t.appendChild(s);
-    host.appendChild(t);
-    setTimeout(function () { t.style.opacity = '0'; t.style.transform = 'translateY(.5rem)'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 220); }, 3400);
-  }
-  function confetti() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var host = $('confetti'), cols = ['#FF2D46', '#FF9E2C', '#FFD166', '#46D8FF', '#2BE08A', '#FF4FD8'];
-    for (var i = 0; i < 34; i++) (function (i) {
-      var p = document.createElement('i');
-      p.style.left = (Math.random() * 100) + 'vw'; p.style.background = cols[i % cols.length];
-      p.style.animationDuration = (1.1 + Math.random() * 1.1) + 's';
-      p.style.animationDelay = (Math.random() * .25) + 's';
-      p.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
-      host.appendChild(p); setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 2600);
-    })(i);
-  }
-
-  /* ---------- валидация ---------- */
-  var BAD = /(ху[йеёияью]|пизд|еб[аоуиылн]|заеб|бля|сук[аи]|мудак|мудил|гандон|залуп|дроч|пид[оа]р|пидар|говн|жоп|ссан|мраз)/i;
-  function validate(raw) {
-    var v = String(raw || '').trim().replace(/\s+/g, ' ').toLowerCase();
-    if (!v) return { ok: false, value: '', error: '' };
-    if (/\s/.test(v)) return { ok: false, value: v, error: 'Только одно слово, без пробелов.' };
-    if (!/^[а-яё-]+$/i.test(v)) return { ok: false, value: v, error: 'Кириллицей, пожалуйста: «пушистый».' };
-    if (v.length < 3) return { ok: false, value: v, error: 'Слишком коротко — минимум 3 буквы.' };
-    if (v.length > 22) return { ok: false, value: v, error: 'Не длиннее 22 букв.' };
-    if (BAD.test(v)) return { ok: false, value: v, error: 'Коза такое не понесёт. Попробуй другое слово.' };
-    return { ok: true, value: v, error: '', hint: /(ый|ий|ой)$/.test(v) ? '' : 'Коза любит форму «какой?»: -ый, -ий, -ой. Но отправить можно.' };
-  }
-
-  /* ---------- хранилище ---------- */
-  function persistLocal() {
-    renumber(words); save(LS_WORDS, words);
-    if (bc) { try { bc.postMessage({ type: 'words', words: words }); } catch (e) {} }
-    paint();
-  }
-  function getJSON(url) {
-    return fetch(url, { method: 'GET', redirect: 'follow' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
-    });
-  }
-  function post(payload) {
-    return fetch(cfg.endpoint, { method: 'POST', redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
-  }
-  function refresh() {
-    if (!cfg.endpoint) return Promise.resolve();
-    return getJSON(cfg.endpoint + '?action=state&t=' + Date.now()).then(function (r) {
-      if (!r || !r.ok) throw new Error(r && r.error || 'плохой ответ');
-      words = renumber(r.words || []); online = true; paint();
-      var q = load(LS_QUEUE, []);
-      if (q.length) {
-        var chain = Promise.resolve();
-        q.forEach(function (item) { chain = chain.then(function () { return post({ action: 'submit', word: item.word, name: item.name, token: item.token }); }); });
-        chain.then(function () { save(LS_QUEUE, []); return refresh(); }).catch(function () {});
-      }
-    }).catch(function () { online = false; paint(); });
-  }
-  function submit(p) {
-    if (!cfg.endpoint) {
-      var i = -1; words.forEach(function (w, k) { if (w.token === p.token) i = k; });
-      var item;
-      if (i >= 0) { words[i].word = p.word; words[i].name = p.name; words[i].ts = Date.now(); item = words[i]; }
-      else { item = { id: uid(), word: p.word, name: p.name, ts: Date.now(), token: p.token, flag: 0 }; words.push(item); }
-      persistLocal();
-      return Promise.resolve({ n: item.n });
-    }
-    return post({ action: 'submit', word: p.word, name: p.name, token: p.token }).then(function (r) {
-      if (!r || !r.ok) throw new Error(r && r.error || 'сервер отклонил слово');
-      return refresh().then(function () { return { n: r.n }; });
-    }).catch(function (err) {
-      var q = load(LS_QUEUE, []).filter(function (x) { return x.token !== p.token; });
-      q.push(p); save(LS_QUEUE, q); online = false; paint();
-      return { n: null, queued: true, error: err.message };
-    });
-  }
-
-  if (window.BroadcastChannel) {
-    try {
-      bc = new BroadcastChannel('koza-words');
-      bc.onmessage = function (e) { if (!cfg.endpoint && e.data && e.data.type === 'words') { words = renumber(e.data.words || []); paint(); } };
-    } catch (e) {}
-  }
-  window.addEventListener('storage', function (e) {
-    if (e.key === LS_WORDS && !cfg.endpoint) { words = renumber(load(LS_WORDS, [])); paint(); }
-  });
-
-  /* ---------- отрисовка ---------- */
-  var C = 2 * Math.PI * 52;
-  $('guestRing').style.strokeDasharray = C;
-  function paint() {
-    var n = words.length;
-    $('guestCount').textContent = n;
-    $('guestRing').style.strokeDashoffset = C * (1 - Math.min(1, n / SLOTS));
-    $('guestState').textContent = n === 0 ? 'ждём первое' : n >= SLOTS ? 'письмо готово' : 'осталось ' + (SLOTS - n);
-    $('guestSub').textContent = n === 0 ? 'Коза ещё не получала слов'
-      : 'собрано ' + n + ' ' + plural(n, 'слово', 'слова', 'слов') + ' · последнее: ' + words[words.length - 1].word;
-    var cls = !cfg.endpoint ? 'soft' : online ? 'ok' : 'bad';
-    var txt = !cfg.endpoint ? 'локально' : online ? 'в таблице' : 'нет связи';
-    var pill = $('guestPill'), dp = $('donePill');
-    pill.className = 'pill ' + cls; pill.querySelector('span').textContent = txt;
-    dp.className = 'pill ' + cls; dp.querySelector('span').textContent = !cfg.endpoint ? 'локально' : online ? 'сохранено в таблицу' : 'в очереди на отправку';
-    if (lastCount >= 0 && n !== lastCount) {
-      var c = $('counter'); c.classList.add('bump');
-      setTimeout(function () { c.classList.remove('bump'); }, 620);
-    }
-    lastCount = n;
-    if (me) renderDone();
-  }
-  function renderDone() {
-    var cur = null; words.forEach(function (w) { if (w.token === me.token) cur = w; });
-    var n = cur ? cur.n : me.n;
-    $('doneNum').textContent = n || '—';
-    $('doneWord').textContent = cur ? cur.word : me.word;
-    $('doneNote').textContent = n > SLOTS
-      ? 'Мест в письме 37, ты — в резерве Козы. Ведущий может поставить твоё слово на любое место.'
-      : 'Твоё слово стоит под номером ' + n + '. В письме оно встанет ровно на это место — ведущий прочитает его вслух вместе со всеми.';
-  }
-  function showDone() { $('formCard').hidden = true; $('doneCard').hidden = false; renderDone(); }
-  function showForm() {
-    $('doneCard').hidden = true; $('formCard').hidden = false;
-    $('word').value = me ? me.word : ''; $('name').value = me && me.name ? me.name : '';
-    check(); $('word').focus();
-  }
-  $('editBtn').addEventListener('click', function () { Snd.play('click'); showForm(); });
-
-  /* ---------- форма ---------- */
-  ['красивый', 'неожиданный', 'биообразцовый'].forEach(function (w) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = w;
-    b.addEventListener('click', function () { $('word').value = w; $('word').focus(); Snd.play('click'); check(); });
-    $('chips').appendChild(b);
-  });
-  function check() {
-    var raw = $('word').value;
-    $('chars').textContent = raw.trim().length;
-    var v = validate(raw), m = $('wordMsg');
-    m.textContent = v.error || v.hint || '';
-    m.className = 'msg' + (v.error ? ' bad' : v.hint ? ' warn' : v.ok ? ' good' : '');
-    $('submitBtn').disabled = !v.ok || busy;
-    return v;
-  }
-  $('word').addEventListener('input', check);
-  $('word').addEventListener('focus', function () {
-    setTimeout(function () { try { $('word').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }, 260);
-  });
-
-  $('wordForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = check(); if (!v.ok || busy) return;
-    busy = true; $('submitBtn').disabled = true; $('submitBtn').classList.add('loading');
-    var payload = { word: v.value, name: $('name').value.trim().slice(0, 24), token: me ? me.token : uid() };
-    submit(payload).then(function (res) {
-      me = { token: payload.token, word: payload.word, name: payload.name, n: res.n };
-      save(LS_ME, me);
-      Snd.play(res.queued ? 'arrive' : 'submit');
-      confetti(); showDone(); paint();
-      toast(res.queued ? 'Связи нет — слово сохранено и уйдёт само' : 'Слово у Козы. Спасибо!', res.queued ? 'warn' : 'ok');
-      if (words.length === SLOTS) Snd.play('complete');
-    }).catch(function (err) {
-      Snd.play('error'); toast('Не отправилось: ' + err.message, 'bad');
-    }).then(function () {
-      busy = false; $('submitBtn').classList.remove('loading'); check();
-    });
-  });
-
-  /* ---------- старт ---------- */
-  if (cfg.endpoint) {
-    words = []; paint();
-    refresh().then(function () {
-      if (me && words.some(function (w) { return w.token === me.token; })) showDone(); else check();
-    });
-    setInterval(function () { if (!document.hidden) refresh(); }, clamp(cfg.poll || 3000, 2000, 15000));
-  } else {
-    words = renumber(load(LS_WORDS, [])); paint();
-    if (me && words.some(function (w) { return w.token === me.token; })) showDone(); else check();
-  }
-})();
-</script>
-</body>
-</html>
+      <span class="brand-t">ПОЧТА КОЗЫ<i>ВС
