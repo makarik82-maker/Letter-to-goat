@@ -54,10 +54,13 @@ button,input{font:inherit;color:inherit}
 @keyframes drift2{0%,100%{transform:translate(0,0) scale(1.05)}50%{transform:translate(-7vw,10vh) scale(.92)}}
 @keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-6vw,-8vh) scale(1.1)}}
 #snow{position:fixed;inset:0;z-index:-2;pointer-events:none}
-.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+
+/* коза — фоновый слой: гуляет по всему экрану позади интерфейса */
+.goat-layer{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>")}
 
-.app{height:100dvh;display:flex;flex-direction:column}
+.app{position:relative;z-index:1;height:100dvh;display:flex;flex-direction:column}
 
 .topbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:.7rem;
   height:3.3rem;padding:0 clamp(.8rem,2vw,1.4rem);border-bottom:1px solid var(--line);
@@ -145,11 +148,11 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
 .chars b{color:var(--mist)}
 .msg{min-height:1.05rem;font-size:.72rem;margin-top:.35rem;color:var(--mute)}
 .msg.bad{color:var(--danger)} .msg.warn{color:var(--warn)} .msg.good{color:var(--ok)}
-.chips{display:flex;align-items:center;gap:.4rem;margin-top:.35rem;overflow-x:auto;padding-bottom:.2rem;flex-wrap:nowrap}
+.chips{display:flex;align-items:center;gap:.4rem;margin-top:.35rem;flex-wrap:wrap}
 .chips-l{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);flex:0 0 auto}
 .chip{cursor:pointer;border-radius:99px;padding:.4rem .75rem;font-size:.78rem;font-weight:700;flex:0 0 auto;
-  border:1px dashed var(--line2);background:transparent;color:var(--mist);transition:all .18s}
-.chip:hover{border-style:solid;border-color:var(--a3);color:var(--cream);background:rgba(70,216,255,.1);transform:translateY(-1px)}
+  border:1px dashed var(--line2);background:rgba(10,5,18,.35);color:var(--mist);transition:all .18s}
+.chip:hover{border-style:solid;border-color:var(--a3);color:var(--cream);background:rgba(70,216,255,.12);transform:translateY(-1px)}
 .plain{width:100%;padding:.65rem .8rem;border-radius:var(--r);background:rgba(10,5,18,.55);border:1.5px solid var(--line2);
   font-size:.85rem;transition:border-color .2s,box-shadow .2s;margin-top:.55rem}
 .plain::placeholder{color:rgba(145,132,174,.6)}
@@ -172,8 +175,8 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
 .done-note{margin:.7rem 0;color:var(--mist);font-size:.78rem}
 .done-actions{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
 
-/* ---------- нижняя зона: снежное пастбище и коза ---------- */
-.meadow{position:relative;flex:1 1 auto;min-height:4.6rem;max-height:20rem;overflow:hidden;
+/* ---------- нижняя декорация: снежное пастбище ---------- */
+.meadow{position:relative;flex:1 1 auto;min-height:4.2rem;max-height:20rem;overflow:hidden;
   border-top:1px solid var(--line);
   background:
     radial-gradient(60% 90% at 20% 100%,rgba(70,216,255,.07),transparent 70%),
@@ -192,11 +195,10 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
 @keyframes blink{0%,100%{opacity:.3;transform:scale(.85)}45%{opacity:1;transform:scale(1.2)}}
 .tagline{position:absolute;left:1rem;bottom:.45rem;font-size:.66rem;color:var(--mute);pointer-events:none;z-index:2}
 
-.goat{position:absolute;left:0;top:0;width:clamp(4rem,10dvh,6rem);z-index:3;cursor:pointer;
-  pointer-events:auto;will-change:transform;-webkit-tap-highlight-color:transparent;outline:none}
-.goat:focus-visible .goat-svg{filter:drop-shadow(0 0 .7rem var(--a3))}
+/* ---------- коза ---------- */
+.goat{position:absolute;left:0;top:0;width:clamp(4.6rem,11dvh,7rem);will-change:transform,opacity}
 .goat-hop{position:relative}
-.goat-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 .5rem .8rem rgba(0,0,0,.55))}
+.goat-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 .5rem .9rem rgba(0,0,0,.5))}
 .goat .leg{transform-origin:50% 8%}
 .goat.walking .l1,.goat.walking .l4{animation:stepA .46s ease-in-out infinite}
 .goat.walking .l2,.goat.walking .l3{animation:stepB .46s ease-in-out infinite}
@@ -204,7 +206,6 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
 .goat.dashing .l1,.goat.dashing .l4{animation:stepA .24s ease-in-out infinite}
 .goat.dashing .l2,.goat.dashing .l3{animation:stepB .24s ease-in-out infinite}
 .goat.dashing .goat-hop{animation:hop .3s ease-in-out infinite}
-.goat.jump .goat-hop{animation:jump .55s cubic-bezier(.2,.9,.3,1.3)}
 .goat .scarf-end{transform-origin:8% 20%;animation:flutter 1.1s ease-in-out infinite}
 .goat .bulb{animation:blink 1.6s ease-in-out infinite}
 .goat .bulb.b2{animation-delay:.4s}
@@ -214,8 +215,6 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
 @keyframes stepB{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(15deg)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.14rem)}}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-.5rem)}}
-@keyframes jump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-1.5rem) scale(1.06,.94)}
-  60%{transform:translateY(0) scale(.96,1.05)}80%{transform:translateY(-.4rem) scale(1)}100%{transform:translateY(0) scale(1)}}
 @keyframes flutter{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-7deg)}}
 @keyframes swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 .baa{position:absolute;top:-1.5rem;right:-.6rem;padding:.22rem .55rem;border-radius:.7rem .7rem .7rem .1rem;
@@ -223,7 +222,7 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
   transform:scale(.4) rotate(-8deg);opacity:0;pointer-events:none;white-space:nowrap;
   transition:transform .22s cubic-bezier(.2,.9,.3,1.5),opacity .18s}
 .baa.show{transform:scale(1) rotate(-6deg);opacity:1}
-.spark{position:absolute;width:.36rem;height:.36rem;border-radius:50%;z-index:4;pointer-events:none;
+.spark{position:absolute;width:.36rem;height:.36rem;border-radius:50%;pointer-events:none;
   animation:spark .62s ease-out forwards}
 @keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
 
@@ -260,14 +259,14 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
   .rule p{font-size:.8rem}
   .done-word{font-size:2rem}
   .meadow{max-height:16rem}
-  .goat{width:clamp(5rem,12dvh,7.5rem)}
+  .goat{width:clamp(5.4rem,13dvh,8.4rem)}
 }
 @media (max-height:620px){
   .lead-2{display:none}
   .rule{margin-top:.45rem;padding:.4rem .55rem}
   .stage{gap:.6rem;padding-top:.6rem;padding-bottom:.6rem}
   .title{font-size:2.3rem}
-  .meadow{min-height:3.8rem}
+  .meadow{min-height:3.4rem}
 }
 @media (max-width:340px){
   .counter-line em{display:none}
@@ -282,6 +281,37 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
 
 <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
 <canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="goat-layer" id="goatLayer" aria-hidden="true">
+  <div class="goat" id="goat">
+    <div class="goat-hop">
+      <svg class="goat-svg" viewBox="0 0 120 100">
+        <path class="leg l1" d="M38 62 L36 92" stroke="#E8DCC6" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path class="leg l2" d="M52 64 L52 92" stroke="#D9CBAF" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path class="leg l3" d="M70 64 L70 92" stroke="#D9CBAF" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path class="leg l4" d="M84 62 L86 92" stroke="#E8DCC6" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M28 48 L18 42 L26 56 Z" fill="#F4E9D8"/>
+        <ellipse cx="58" cy="54" rx="32" ry="20" fill="#F4E9D8"/>
+        <ellipse cx="52" cy="50" rx="20" ry="12" fill="#FFF8EC" opacity=".7"/>
+        <path d="M84 30 C78 14 66 12 62 20" stroke="#C9A227" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M92 28 C92 12 80 8 74 16" stroke="#E0B83C" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle class="bulb b1" cx="66" cy="16" r="3" fill="#FFD166"/>
+        <circle class="bulb b2" cx="76" cy="11" r="3" fill="#46D8FF"/>
+        <circle class="bulb b3" cx="86" cy="14" r="3" fill="#FF4FD8"/>
+        <path d="M84 26 q14 -2 18 10 q3 9 -6 14 q-10 5 -16 -2 q-5 -7 0 -14 Z" fill="#F4E9D8"/>
+        <path d="M86 30 q-8 -2 -10 4 q6 4 10 0 Z" fill="#E8DCC6"/>
+        <circle cx="95" cy="36" r="2.4" fill="#241533"/>
+        <path d="M98 44 q4 3 1 6" stroke="#C9A227" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M92 50 q-2 8 2 12" stroke="#E8DCC6" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M80 46 q10 -3 16 2 l-2 8 q-9 3 -16 -1 Z" fill="#FF2D46"/>
+        <path class="scarf-end" d="M82 54 q-8 8 -14 10 q6 2 12 -2 q4 -3 6 -6 Z" fill="#E01F3D"/>
+        <g class="bell"><circle cx="88" cy="58" r="4" fill="#FFD166"/><circle cx="88" cy="60" r="1.2" fill="#8a6a00"/></g>
+      </svg>
+    </div>
+    <span class="baa" id="baa">Ме-е-е!</span>
+  </div>
+</div>
+
 <div class="grain" aria-hidden="true"></div>
 
 <div class="app">
@@ -388,35 +418,6 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
     </svg>
     <div class="lights" id="lights" aria-hidden="true"></div>
     <p class="tagline">Коза упряма и лезет вверх по любому склону.</p>
-
-    <div class="goat" id="goat" role="button" tabindex="0"
-         aria-label="Новогодняя коза гуляет по пастбищу. Нажми — она ме-е-екнет.">
-      <div class="goat-hop">
-        <svg class="goat-svg" viewBox="0 0 120 100" aria-hidden="true">
-          <path class="leg l1" d="M38 62 L36 92" stroke="#E8DCC6" stroke-width="6" stroke-linecap="round" fill="none"/>
-          <path class="leg l2" d="M52 64 L52 92" stroke="#D9CBAF" stroke-width="6" stroke-linecap="round" fill="none"/>
-          <path class="leg l3" d="M70 64 L70 92" stroke="#D9CBAF" stroke-width="6" stroke-linecap="round" fill="none"/>
-          <path class="leg l4" d="M84 62 L86 92" stroke="#E8DCC6" stroke-width="6" stroke-linecap="round" fill="none"/>
-          <path d="M28 48 L18 42 L26 56 Z" fill="#F4E9D8"/>
-          <ellipse cx="58" cy="54" rx="32" ry="20" fill="#F4E9D8"/>
-          <ellipse cx="52" cy="50" rx="20" ry="12" fill="#FFF8EC" opacity=".7"/>
-          <path d="M84 30 C78 14 66 12 62 20" stroke="#C9A227" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <path d="M92 28 C92 12 80 8 74 16" stroke="#E0B83C" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <circle class="bulb b1" cx="66" cy="16" r="3" fill="#FFD166"/>
-          <circle class="bulb b2" cx="76" cy="11" r="3" fill="#46D8FF"/>
-          <circle class="bulb b3" cx="86" cy="14" r="3" fill="#FF4FD8"/>
-          <path d="M84 26 q14 -2 18 10 q3 9 -6 14 q-10 5 -16 -2 q-5 -7 0 -14 Z" fill="#F4E9D8"/>
-          <path d="M86 30 q-8 -2 -10 4 q6 4 10 0 Z" fill="#E8DCC6"/>
-          <circle cx="95" cy="36" r="2.4" fill="#241533"/>
-          <path d="M98 44 q4 3 1 6" stroke="#C9A227" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path d="M92 50 q-2 8 2 12" stroke="#E8DCC6" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <path d="M80 46 q10 -3 16 2 l-2 8 q-9 3 -16 -1 Z" fill="#FF2D46"/>
-          <path class="scarf-end" d="M82 54 q-8 8 -14 10 q6 2 12 -2 q4 -3 6 -6 Z" fill="#E01F3D"/>
-          <g class="bell"><circle cx="88" cy="58" r="4" fill="#FFD166"/><circle cx="88" cy="60" r="1.2" fill="#8a6a00"/></g>
-        </svg>
-      </div>
-      <span class="baa" id="baa">Ме-е-е!</span>
-    </div>
   </footer>
 </div>
 
@@ -491,10 +492,10 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
         o.type = 'sawtooth'; o.frequency.setValueAtTime(320, t); o.frequency.exponentialRampToValueAtTime(196, t + .42);
         lfo.type = 'sine'; lfo.frequency.value = 24; lg.gain.value = 16;
         lfo.connect(lg); lg.connect(o.frequency);
-        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.24, t + .04);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.2, t + .04);
         g.gain.exponentialRampToValueAtTime(.0001, t + .5);
         o.connect(g); g.connect(this.master); o.start(t); lfo.start(t); o.stop(t + .55); lfo.stop(t + .55);
-        this.note(640, t + .06, .3, 'triangle', .08);
+        this.note(640, t + .06, .3, 'triangle', .07);
       }
     }
   };
@@ -561,55 +562,46 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
     }
   })();
 
-  /* ---------- новогодняя коза: хаотичная прогулка ---------- */
+  /* ---------- коза: хаотичная прогулка по всему экрану, на заднем плане ---------- */
   var Goat = {
-    el: $('goat'), baa: $('baa'), meadow: $('meadow'),
-    x: 40, y: 20, tx: 40, ty: 20, dir: 1, mode: 'pause', t: 900, speed: 0, phase: 0,
-    W: 0, H: 0, w: 0, h: 0, baaT: 0,
+    el: $('goat'), baa: $('baa'), layer: $('goatLayer'),
+    x: 60, y: 200, tx: 60, ty: 200, dir: 1, mode: 'pause', t: 700, speed: 0, phase: 0,
+    W: 0, H: 0, w: 0, h: 0, baaT: 0, topPad: 56,
     init: function () {
       var self = this;
       this.measure();
-      this.x = this.W * .5; this.y = this.H * .55; this.tx = this.x; this.ty = this.y;
+      this.x = this.W * .5; this.y = this.H * .72; this.tx = this.x; this.ty = this.y;
       Ticker.add(function (dt) { self.tick(dt); });
       window.addEventListener('resize', debounce(function () { self.measure(); self.clampPos(); }, 160));
-      this.el.addEventListener('click', function () { self.poke(); });
-      this.el.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); self.poke(); }
-      });
-      if (REDUCED) this.render(0);
+      if (REDUCED) this.render();
     },
     measure: function () {
-      var r = this.meadow.getBoundingClientRect();
-      this.W = r.width; this.H = r.height;
-      this.w = this.el.offsetWidth || 80; this.h = this.el.offsetHeight || 68;
+      this.W = window.innerWidth; this.H = window.innerHeight;
+      this.w = this.el.offsetWidth || 90; this.h = this.el.offsetHeight || 76;
+      this.topPad = Math.min(64, this.H * .08);
     },
     clampPos: function () {
-      this.x = clamp(this.x, 4, Math.max(4, this.W - this.w - 4));
-      this.y = clamp(this.y, 2, Math.max(2, this.H - this.h - 2));
+      this.x = clamp(this.x, 6, Math.max(6, this.W - this.w - 6));
+      this.y = clamp(this.y, this.topPad, Math.max(this.topPad, this.H - this.h - 6));
     },
     pick: function () {
-      this.tx = 4 + Math.random() * Math.max(4, this.W - this.w - 8);
-      this.ty = 2 + Math.random() * Math.max(2, this.H - this.h - 4);
+      this.tx = 6 + Math.random() * Math.max(6, this.W - this.w - 12);
+      this.ty = this.topPad + Math.random() * Math.max(6, this.H - this.h - this.topPad - 12);
     },
     choose: function () {
       var r = Math.random();
-      if (r < .44) { this.mode = 'walk'; this.pick(); this.t = 900 + Math.random() * 1700; }
-      else if (r < .66) { this.mode = 'dash'; this.pick(); this.t = 400 + Math.random() * 520; }
-      else { this.mode = 'pause'; this.t = 500 + Math.random() * 1600; if (Math.random() < .3) this.bleat(); }
+      if (r < .46) { this.mode = 'walk'; this.pick(); this.t = 900 + Math.random() * 1800; }
+      else if (r < .68) { this.mode = 'dash'; this.pick(); this.t = 380 + Math.random() * 520; }
+      else { this.mode = 'pause'; this.t = 500 + Math.random() * 1700; if (Math.random() < .16) this.bleat(); }
     },
     bleat: function () {
       if (this.baaT > 0) return;
-      this.baaT = 950; this.baa.classList.add('show'); Snd.play('baa');
-    },
-    poke: function () {
-      this.el.classList.remove('jump'); void this.el.offsetWidth; this.el.classList.add('jump');
-      this.bleat(); this.spark();
-      this.mode = 'dash'; this.pick(); this.t = 520;
+      this.baaT = 950; this.baa.classList.add('show'); Snd.play('baa'); this.spark();
     },
     spark: function () {
       if (REDUCED) return;
       var cols = ['#FFD166', '#46D8FF', '#FF4FD8', '#2BE08A'];
-      for (var i = 0; i < 8; i++) (function (i, self) {
+      for (var i = 0; i < 7; i++) (function (i, self) {
         var s = document.createElement('i'), a = Math.random() * 6.283, d = 16 + Math.random() * 28;
         s.className = 'spark';
         s.style.left = (self.x + self.w * .5) + 'px';
@@ -617,7 +609,7 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
         s.style.background = cols[i % cols.length];
         s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
         s.style.setProperty('--dy', (Math.sin(a) * d - 8).toFixed(1) + 'px');
-        self.meadow.appendChild(s);
+        self.layer.appendChild(s);
         setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 700);
       })(i, this);
     },
@@ -626,7 +618,9 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
       this.t -= dt;
       if (this.baaT > 0) { this.baaT -= dt; if (this.baaT <= 0) this.baa.classList.remove('show'); }
       if (this.t <= 0) this.choose();
-      var target = this.mode === 'walk' ? 52 : this.mode === 'dash' ? 195 : 0;
+      /* внезапная смена направления — хаотичность */
+      if (this.mode !== 'pause' && Math.random() < dt / 5200) this.pick();
+      var target = this.mode === 'walk' ? 46 : this.mode === 'dash' ? 165 : 0;
       this.speed += (target - this.speed) * Math.min(1, dt / 170);
       if (this.speed > 2) {
         var dx = this.tx - this.x, dy = this.ty - this.y, dist = Math.sqrt(dx * dx + dy * dy);
@@ -638,14 +632,15 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
         this.clampPos();
       }
       this.phase += dt / 1000 * (this.mode === 'dash' ? 14 : 8);
-      this.render(dt);
+      this.render();
     },
     render: function () {
-      var depth = .82 + .3 * (this.y / Math.max(1, this.H - this.h));
+      var span = Math.max(1, this.H - this.h - this.topPad);
+      var norm = clamp((this.y - this.topPad) / span, 0, 1);
+      var depth = .62 + .5 * norm;
       var tilt = (this.mode === 'dash' ? -4 * this.dir : 0) + Math.sin(this.phase) * (this.speed > 2 ? 1.6 : .6);
       var bobY = Math.sin(this.phase * 2) * (this.speed > 2 ? 1.6 : .5);
-      this.el.style.transform = 'translate3d(' + this.x.toFixed(1) + 'px,' + (this.y + bobY).toFixed(1) +
-        'px,0) scale(' + depth.toFixed(3) ')'.replace(')', ')') ;
+      this.el.style.opacity = (.5 + .5 * norm).toFixed(3);
       this.el.style.transform = 'translate3d(' + this.x.toFixed(1) + 'px,' + (this.y + bobY).toFixed(1) +
         'px,0) scale(' + depth.toFixed(3) + ') scaleX(' + this.dir + ') rotate(' + tilt.toFixed(2) + 'deg)';
       this.el.classList.toggle('walking', this.speed > 6 && this.mode === 'walk');
@@ -786,7 +781,7 @@ input#word:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 .22rem rgb
   $('editBtn').addEventListener('click', function () { Snd.play('click'); showForm(); });
 
   /* ---------- форма ---------- */
-  ['красивый', 'неожиданный', 'биообразцовый'].forEach(function (w) {
+  ['неожиданный', 'красивый', 'шашлычный', 'биообразцовый'].forEach(function (w) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.textContent = w;
     b.addEventListener('click', function () { $('word').value = w; $('word').focus(); Snd.play('click'); check(); });
