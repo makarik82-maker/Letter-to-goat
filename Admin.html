@@ -185,7 +185,7 @@
     <div class="modal-body">
       <p class="hintline">Пусто = локальный демо-режим: слова живут в этом браузере и синхронизируются между вкладками. Вставь адрес веб-приложения Apps Script — и слова пойдут в таблицу.</p>
       <label class="lbl small" for="endpoint">Адрес веб-приложения (/exec)</label>
-      <input id="endpoint" class="plain" type="url" placeholder="https://script.google.com/macros/s/AKfycbw1OeS05Ae-ge724jJ7tj8fu-qA1XGBQ-cM2rG8_QO_KMKLMzqq96BIwUbEf9ZaPkTTUw/exec" autocomplete="off">
+      <input id="endpoint" class="plain" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
       <label class="lbl small" for="adminToken">Токен ведущего (ADMIN_TOKEN из Code.gs)</label>
       <input id="adminToken" class="plain" type="text" placeholder="KOZA-ADMIN-2027" autocomplete="off">
       <div class="row">
@@ -372,4 +372,365 @@
         '<span class="wtext"><b>' + K.esc(w.word) + '</b>' +
           (review ? '<i class="rev" title="Проверь перед чтением">●</i>' : '') +
           (w.flag ? '<i class="fl" title="Помечено ведущим">★</i>' : '') +
-          '<em>' + (w.name ? K.esc(w.name) : 'анонимно') + 
+          '<em>' + (w.name ? K.esc(w.name) : 'анонимно') + ' · <span class="ago" data-ts="' + w.ts + '">' + K.ago(w.ts) + '</span></em></span>' +
+        '<span class="wacts">' +
+          '<button class="mini-b up" title="Выше" type="button">↑</button>' +
+          '<button class="mini-b down" title="Ниже" type="button">↓</button>' +
+          '<button class="mini-b open" title="Карточка" type="button">⋯</button>' +
+        '</span></div>';
+    }).join('');
+    var n = Object.keys(ui.sel).filter(function (k) { return ui.sel[k]; }).length;
+    $('bulkBar').hidden = n === 0; $('bulkCount').textContent = n + ' выбрано';
+  }
+  function paintAgo() {
+    var els = document.querySelectorAll('.ago');
+    for (var i = 0; i < els.length; i++) els[i].textContent = K.ago(+els[i].getAttribute('data-ts'));
+    paintTicker();
+  }
+
+  /* ---------- общая отрисовка ---------- */
+  var C = 2 * Math.PI * 52;
+  function paint() {
+    var w = K.Store.words, n = w.length;
+    $('countRing').style.strokeDasharray = C;
+    $('countRing').style.strokeDashoffset = C * (1 - Math.min(1, n / SLOTS));
+    $('countNum').textContent = n; $('topCount').textContent = n;
+    $('statFilled').textContent = Math.min(n, SLOTS);
+    $('statEmpty').textContent = Math.max(0, SLOTS - n);
+    $('statReserve').textContent = Math.max(0, n - SLOTS);
+    $('statFlag').textContent = w.filter(function (x) { return x.flag || K.needsReview(x.word); }).length;
+    $('countSub').textContent = n === 0 ? 'Ждём первое слово.' :
+      n >= SLOTS ? 'Письмо укомплектовано. Можно читать.' : 'До полного письма ' + (SLOTS - n) + ' ' + K.plural(SLOTS - n, 'слово', 'слова', 'слов') + '.';
+    var st = K.Store.status, p = $('statusPill');
+    p.className = 'pill ' + (st.mode === 'local' ? 'soft' : st.online ? 'ok' : 'bad');
+    p.querySelector('span').textContent = st.mode === 'local' ? 'локальный режим'
+      : st.online ? 'Sheets · ' + K.ago(st.lastSync) : 'нет связи · показываю кэш';
+    renderWords(); renderLetter(); paintTicker();
+    if (ui.drawerId) renderDrawer();
+  }
+  function paintTicker() {
+    var w = K.Store.words;
+    if (!w.length) { $('ticker').textContent = 'Пока тихо.'; return; }
+    var last = w.slice().sort(function (a, b) { return b.ts - a.ts; })[0];
+    $('ticker').innerHTML = 'Последнее: <b>' + K.esc(last.word) + '</b> · ' +
+      (last.name ? K.esc(last.name) : 'анонимно') + ' · ' + K.ago(last.ts);
+  }
+  function detectArrivals() {
+    var w = K.Store.words, fresh = [];
+    w.forEach(function (x) { if (!ui.known[x.id]) fresh.push(x); });
+    if (Object.keys(ui.known).length && fresh.length) {
+      K.Audio.play(w.length === SLOTS ? 'complete' : 'arrive');
+      fresh.slice(0, 3).forEach(function (x) { K.toast('Новое слово: ' + x.word, 'ok'); });
+    }
+    ui.known = {}; w.forEach(function (x) { ui.known[x.id] = 1; });
+  }
+
+  /* ---------- мутации ---------- */
+  function commit(next, label) {
+    K.Store.replaceAll(next).then(function () { if (label) K.toast(label, 'ok'); })
+      .catch(function (e) { K.toast('Не сохранилось: ' + e.message, 'bad'); });
+  }
+  function move(id, to) {
+    var arr = K.Store.words.slice(), i = K.indexOf(arr, id);
+    if (i < 0) return; to = K.clamp(to, 0, arr.length - 1);
+    var it = arr.splice(i, 1)[0]; arr.splice(to, 0, it); commit(arr);
+  }
+  function removeIds(ids) {
+    var arr = K.Store.words.slice(), backup = [];
+    ids.forEach(function (id) { var i = K.indexOf(arr, id); if (i >= 0) backup.push({ i: i, item: arr[i] }); });
+    if (!backup.length) return;
+    var next = arr.filter(function (w) { return ids.indexOf(w.id) < 0; });
+    ids.forEach(function (id) { delete ui.sel[id]; });
+    commit(next);
+    undoStack.push(backup);
+    K.toast('Удалено: ' + backup.length, 'warn', {
+      label: 'Вернуть', fn: function () {
+        var cur = K.Store.words.slice();
+        backup.sort(function (a, b) { return a.i - b.i; }).forEach(function (b) { cur.splice(Math.min(b.i, cur.length), 0, b.item); });
+        commit(cur, 'Возвращено');
+      }
+    });
+  }
+
+  /* ---------- карточка слова ---------- */
+  function openDrawer(id) { ui.drawerId = id; $('drawer').hidden = false; renderDrawer(); K.Audio.play('click'); }
+  function closeDrawer() { ui.drawerId = null; $('drawer').hidden = true; }
+  function renderDrawer() {
+    var w = K.Store.words.filter(function (x) { return x.id === ui.drawerId; })[0];
+    if (!w) { closeDrawer(); return; }
+    $('drawerBody').innerHTML =
+      '<div class="dnum">Место <b>№' + w.n + '</b>' + (w.n > SLOTS ? ' <span class="pill soft">резерв</span>' : '') + '</div>' +
+      '<div class="dword">' + K.esc(w.word) + '</div>' +
+      (K.needsReview(w.word) ? '<p class="msg warn">Слово стоит проверить перед чтением вслух.</p>' : '') +
+      '<dl class="dmeta"><dt>Имя</dt><dd>' + (w.name ? K.esc(w.name) : 'анонимно') + '</dd>' +
+      '<dt>Пришло</dt><dd>' + new Date(w.ts).toLocaleString('ru-RU') + '</dd>' +
+      '<dt>Токен</dt><dd class="mono">' + K.esc(String(w.token || '').slice(0, 12)) + '</dd></dl>' +
+      '<label class="lbl small">Заменить слово</label>' +
+      '<input id="dEdit" class="plain" type="text" maxlength="24" value="' + K.esc(w.word) + '">' +
+      '<p class="msg" id="dMsg"></p>' +
+      '<div class="row"><button class="btn primary" id="dSave" type="button">Сохранить</button>' +
+      '<button class="btn ghost" id="dFlag" type="button">' + (w.flag ? 'Снять пометку' : 'Пометить') + '</button></div>' +
+      '<label class="lbl small">Переставить на место</label>' +
+      '<div class="row"><input id="dPos" class="plain sm" type="number" min="1" max="' + K.Store.words.length + '" value="' + w.n + '">' +
+      '<button class="btn ghost" id="dMove" type="button">Переставить</button></div>' +
+      '<div class="row end"><button class="btn danger" id="dDel" type="button">Удалить слово</button></div>';
+
+    $('dSave').addEventListener('click', function () {
+      var v = K.validateWord($('dEdit').value);
+      if (!v.ok) { $('dMsg').textContent = v.error; $('dMsg').className = 'msg bad'; K.Audio.play('error'); return; }
+      var arr = K.Store.words.slice(), i = K.indexOf(arr, ui.drawerId);
+      arr[i] = Object.assign({}, arr[i], { word: v.value }); commit(arr, 'Слово заменено'); K.Audio.play('submit');
+    });
+    $('dFlag').addEventListener('click', function () {
+      var arr = K.Store.words.slice(), i = K.indexOf(arr, ui.drawerId);
+      arr[i] = Object.assign({}, arr[i], { flag: arr[i].flag ? 0 : 1 }); commit(arr);
+    });
+    $('dMove').addEventListener('click', function () { move(ui.drawerId, (+$('dPos').value || 1) - 1); });
+    $('dDel').addEventListener('click', function () { var id = ui.drawerId; closeDrawer(); removeIds([id]); });
+  }
+
+  /* ---------- проекция ---------- */
+  function openProj() {
+    $('proj').hidden = false; document.body.classList.add('noscroll'); renderProj(); K.Audio.play('click');
+  }
+  function closeProj() { $('proj').hidden = true; document.body.classList.remove('noscroll'); setPlay(false); }
+  function setPlay(on) {
+    ui.playing = on;
+    $('projPlay').textContent = on ? '❚❚ Пауза' : '▶ Пуск';
+    $('playBtn').textContent = on ? '❚❚ Пауза' : '▶ Телепромптер';
+  }
+  function autoScroll(dt) {
+    var s = $('projScroll'), sp = (+$('projSpeed').value) * 0.9;
+    s.scrollTop += sp * dt / 1000;
+    var max = s.scrollHeight - s.clientHeight;
+    $('projBar').style.width = (max > 0 ? (s.scrollTop / max) * 100 : 0) + '%';
+    if (max > 0 && s.scrollTop >= max - 1) setPlay(false);
+  }
+
+  /* ---------- модалки ---------- */
+  function ask(title, text, withInput, cb) {
+    $('askTitle').textContent = title; $('askText').textContent = text;
+    $('askInput').hidden = !withInput; $('askInput').value = '';
+    $('askModal').hidden = false;
+    if (withInput) setTimeout(function () { $('askInput').focus(); }, 50);
+    $('askOk').onclick = function () { $('askModal').hidden = true; cb(withInput ? $('askInput').value.trim() : true); };
+  }
+
+  /* ---------- события ---------- */
+  function wire() {
+    var guestUrl = new URL('index.html', location.href).href;
+    $('guestLink').textContent = guestUrl; $('openLink').href = guestUrl;
+    var qr = $('qrImg');
+    qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=208x208&margin=0&bgcolor=0A0512&color=FFF4E6&data=' + encodeURIComponent(guestUrl);
+    qr.onerror = function () { qr.style.display = 'none'; };
+    $('copyLinkBtn').addEventListener('click', function () { K.copy(guestUrl); K.toast('Ссылка скопирована', 'ok'); });
+
+    /* рейл */
+    $('variantSel').addEventListener('change', function () { view.variant = this.value; applyView(); K.Audio.play('click'); });
+    $('themeSel').addEventListener('change', function () { view.theme = this.value; applyView(); });
+    $('sizeR').addEventListener('input', function () { view.size = +this.value; applyView(); });
+    $('lhR').addEventListener('input', function () { view.lh = +this.value; applyView(); });
+    $('glowR').addEventListener('input', function () { view.glow = +this.value; applyView(); });
+    $('hlT').addEventListener('change', function () { view.hl = this.checked; applyView(); });
+    $('numT').addEventListener('change', function () { view.num = this.checked; applyView(); });
+    $('snowR').addEventListener('input', function () { view.snow = +this.value; applyView(); });
+    $('blurR').addEventListener('input', function () { view.blur = +this.value; applyView(); });
+    $('scrollR').addEventListener('input', function () { view.scroll = +this.value; $('projSpeed').value = this.value; applyView(); });
+    $('resetBtn').addEventListener('click', function () { view = Object.assign({}, DEF); syncControls(); K.toast('Настройки сброшены', 'ok'); });
+    $('shuffleBtn').addEventListener('click', function () {
+      var arr = K.Store.words.slice();
+      if (arr.length < 2) return;
+      var before = arr.slice();
+      for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+      commit(arr); K.Audio.play('click');
+      K.toast('Слова перемешаны', 'warn', { label: 'Вернуть', fn: function () { commit(before, 'Порядок возвращён'); } });
+    });
+    $('playBtn').addEventListener('click', function () { if ($('proj').hidden) openProj(); setPlay(!ui.playing); });
+    $('copyBtn').addEventListener('click', doCopy);
+    $('copyBtn2').addEventListener('click', doCopy);
+    $('txtBtn').addEventListener('click', function () {
+      K.download('pismo-koze-2027.txt', K.plainText(tpl(), K.Store.words, view.tab), 'text/plain'); K.toast('Файл .txt сохранён', 'ok');
+    });
+    $('csvBtn').addEventListener('click', function () {
+      var rows = [['№', 'Слово', 'Имя', 'Время', 'Пометка']].concat(K.Store.words.map(function (w) {
+        return [w.n, w.word, w.name || '', new Date(w.ts).toLocaleString('ru-RU'), w.flag ? 'да' : ''];
+      }));
+      var csv = '\uFEFF' + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+      K.download('slova-kozy.csv', csv, 'text/csv'); K.toast('Файл .csv сохранён', 'ok');
+    });
+    $('printBtn').addEventListener('click', function () { window.print(); });
+
+    /* вкладки */
+    Array.prototype.forEach.call(document.querySelectorAll('.seg-b'), function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.seg-b').forEach(function (x) { x.classList.remove('is-on'); });
+        b.classList.add('is-on'); view.tab = b.getAttribute('data-tab'); applyView();
+      });
+    });
+    document.querySelector('.seg-b[data-tab="' + view.tab + '"]').classList.add('is-on');
+
+    /* поиск / фильтр / сортировка */
+    $('q').addEventListener('input', K.debounce(function () { ui.q = $('q').value.trim(); renderWords(); }, 140));
+    $('filterSel').addEventListener('change', function () { ui.filter = this.value; renderWords(); });
+    $('sortSel').addEventListener('change', function () { ui.sort = this.value; renderWords(); });
+    $('saveViewBtn').addEventListener('click', function () {
+      ask('Сохранить вид', 'Название для текущего поиска, фильтра и сортировки.', true, function (name) {
+        if (!name) return;
+        var vs = K.load('koza.views.v1', []);
+        vs.push({ name: name, q: ui.q, filter: ui.filter, sort: ui.sort });
+        K.save('koza.views.v1', vs); buildViews(); K.toast('Вид сохранён', 'ok');
+      });
+    });
+    $('viewsSel').addEventListener('change', function () {
+      var vs = K.load('koza.views.v1', []), v = vs[+this.value];
+      if (!v) return;
+      ui.q = v.q; ui.filter = v.filter; ui.sort = v.sort;
+      $('q').value = v.q; $('filterSel').value = v.filter; $('sortSel').value = v.sort; renderWords();
+    });
+
+    /* список */
+    $('wordList').addEventListener('click', function (e) {
+      var row = e.target.closest('.wrow'); if (!row) return;
+      var id = row.getAttribute('data-id');
+      if (e.target.classList.contains('rowsel')) { ui.sel[id] = e.target.checked; renderWords(); return; }
+      if (e.target.classList.contains('up')) { move(id, K.indexOf(K.Store.words, id) - 1); return; }
+      if (e.target.classList.contains('down')) { move(id, K.indexOf(K.Store.words, id) + 1); return; }
+      openDrawer(id);
+    });
+    $('selAll').addEventListener('change', function () {
+      var on = this.checked; visible().forEach(function (w) { ui.sel[w.id] = on; }); renderWords();
+    });
+    $('bulkClear').addEventListener('click', function () { ui.sel = {}; $('selAll').checked = false; renderWords(); });
+    $('bulkDelete').addEventListener('click', function () { removeIds(Object.keys(ui.sel).filter(function (k) { return ui.sel[k]; })); });
+    $('bulkFlag').addEventListener('click', function () {
+      var arr = K.Store.words.slice();
+      arr.forEach(function (w, i) { if (ui.sel[w.id]) arr[i] = Object.assign({}, w, { flag: 1 }); });
+      commit(arr, 'Помечено');
+    });
+    $('bulkReserve').addEventListener('click', function () {
+      var arr = K.Store.words.slice(), keep = [], moved = [];
+      arr.forEach(function (w) { (ui.sel[w.id] ? moved : keep).push(w); });
+      commit(keep.concat(moved), 'Перенесено в резерв');
+    });
+    $('clearAllBtn').addEventListener('click', function () {
+      var before = K.Store.words.slice();
+      if (!before.length) return;
+      ask('Очистить все слова?', 'Удалится ' + before.length + ' слов. Действие можно отменить сразу после.', false, function (ok) {
+        if (!ok) return;
+        commit([], 'Все слова удалены');
+        K.toast('Слова удалены', 'warn', { label: 'Вернуть всё', fn: function () { commit(before, 'Всё возвращено'); } });
+      });
+    });
+
+    /* drag & drop */
+    var dragId = null;
+    $('wordList').addEventListener('dragstart', function (e) {
+      var row = e.target.closest('.wrow'); if (!row || !canDrag()) { e.preventDefault(); return; }
+      dragId = row.getAttribute('data-id'); row.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', dragId); } catch (err) {}
+    });
+    $('wordList').addEventListener('dragover', function (e) {
+      if (!dragId) return; e.preventDefault();
+      var row = e.target.closest('.wrow'); if (!row) return;
+      document.querySelectorAll('.wrow.over').forEach(function (x) { x.classList.remove('over'); });
+      row.classList.add('over');
+    });
+    $('wordList').addEventListener('drop', function (e) {
+      if (!dragId) return; e.preventDefault();
+      var row = e.target.closest('.wrow');
+      document.querySelectorAll('.wrow.over').forEach(function (x) { x.classList.remove('over'); });
+      if (row) move(dragId, K.indexOf(K.Store.words, row.getAttribute('data-id')));
+      dragId = null;
+    });
+    $('wordList').addEventListener('dragend', function () {
+      dragId = null;
+      document.querySelectorAll('.wrow.dragging,.wrow.over').forEach(function (x) { x.classList.remove('dragging', 'over'); });
+    });
+
+    /* клик по слову в письме */
+    $('letterBox').addEventListener('click', function (e) {
+      var m = e.target.closest('[data-id]');
+      if (m) { openDrawer(m.getAttribute('data-id')); return; }
+      var b = e.target.closest('.blank');
+      if (b) K.toast('Место №' + b.getAttribute('data-slot') + ' ещё пустое', 'warn');
+    });
+
+    /* проекция */
+    $('projBtn').addEventListener('click', openProj);
+    $('projExit').addEventListener('click', closeProj);
+    $('projPlay').addEventListener('click', function () { setPlay(!ui.playing); });
+    $('projTop').addEventListener('click', function () { $('projScroll').scrollTop = 0; $('projBar').style.width = '0%'; });
+    $('projSize').addEventListener('input', function () { $('projText').style.setProperty('--lsize', this.value + 'px'); });
+    $('projSpeed').addEventListener('input', function () { view.scroll = +this.value; $('scrollR').value = this.value; $('scrollV').textContent = this.value; K.save('koza.view.v1', view); });
+    $('projScroll').addEventListener('scroll', function () {
+      var s = this, max = s.scrollHeight - s.clientHeight;
+      $('projBar').style.width = (max > 0 ? (s.scrollTop / max) * 100 : 0) + '%';
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (!$('proj').hidden) closeProj();
+        else if (!$('drawer').hidden) closeDrawer();
+        else document.querySelectorAll('.modal:not([hidden])').forEach(function (m) { if (m.id !== 'gate') m.hidden = true; });
+      }
+      if (!$('proj').hidden && e.code === 'Space') { e.preventDefault(); setPlay(!ui.playing); }
+      if (!$('proj').hidden && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+        e.preventDefault();
+        var d = e.key === 'ArrowDown' ? 5 : -5;
+        $('projSpeed').value = K.clamp(+$('projSpeed').value + d, 0, 100);
+        $('projSpeed').dispatchEvent(new Event('input'));
+      }
+    });
+
+    /* закрытие оверлеев */
+    document.addEventListener('click', function (e) {
+      if (e.target.hasAttribute && e.target.hasAttribute('data-close')) {
+        var host = e.target.closest('.modal,.drawer'); if (host && host.id !== 'gate') host.hidden = true;
+        if (host && host.id === 'drawer') closeDrawer();
+      }
+    });
+
+    /* подключение */
+    $('connBtn').addEventListener('click', function () {
+      var c = K.config;
+      $('endpoint').value = c.endpoint; $('adminToken').value = c.adminToken;
+      $('poll').value = Math.round(c.poll / 1000); $('pollV').textContent = Math.round(c.poll / 1000);
+      $('lockT').checked = !!c.lock; $('passcode').value = c.passcode || 'koza2027';
+      $('connMsg').textContent = ''; $('connMsg').className = 'msg';
+      $('connModal').hidden = false;
+    });
+    $('poll').addEventListener('input', function () { $('pollV').textContent = this.value; });
+    $('connSave').addEventListener('click', function () {
+      K.setConfig({
+        endpoint: $('endpoint').value.trim(), adminToken: $('adminToken').value.trim(),
+        poll: (+$('poll').value) * 1000, lock: $('lockT').checked, passcode: $('passcode').value.trim() || 'koza2027'
+      });
+      $('connModal').hidden = true; K.toast('Настройки связи сохранены', 'ok');
+      K.Store.init().then(paint);
+    });
+    $('connOff').addEventListener('click', function () {
+      K.setConfig({ endpoint: '' }); $('endpoint').value = '';
+      $('connModal').hidden = true; K.toast('Включён локальный режим', 'warn'); K.Store.init().then(paint);
+    });
+    $('connTest').addEventListener('click', function () {
+      var url = $('endpoint').value.trim();
+      if (!url) { $('connMsg').textContent = 'Адрес пустой — это локальный режим.'; $('connMsg').className = 'msg warn'; return; }
+      $('connMsg').textContent = 'Проверяю…'; $('connMsg').className = 'msg';
+      K.ping(url).then(function (r) {
+        $('connMsg').textContent = 'Связь есть. В таблице ' + r.words.length + ' слов, ревизия ' + r.rev + '.';
+        $('connMsg').className = 'msg good'; K.Audio.play('submit');
+      }).catch(function (err) {
+        $('connMsg').textContent = 'Не отвечает: ' + err.message + '. Проверь, что доступ «Все» и адрес заканчивается на /exec.';
+        $('connMsg').className = 'msg bad'; K.Audio.play('error');
+      });
+    });
+  }
+
+  function doCopy() {
+    K.copy(K.plainText(tpl(), K.Store.words, view.tab));
+    K.toast('Текст письма скопирован', 'ok'); K.Audio.play('click');
+  }
+})();
+</script>
+</body>
+</html>
