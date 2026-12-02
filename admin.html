@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0A0512">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><text y='38' font-size='38'>🐐</text></svg>">
 <style>
 :root{
@@ -19,12 +19,13 @@
   --ok:#2BE08A; --warn:#FF9E2C; --danger:#FF4D5E; --info:#46D8FF;
   --a1:var(--ember); --a2:var(--magenta); --a3:var(--frost);
   --line:rgba(255,244,230,.10); --line2:rgba(255,244,230,.20);
-  --surface:rgba(30,19,51,.72); --surface2:rgba(16,8,25,.90); --scrim:rgba(6,3,12,.76);
-  --r:18px; --rs:12px; --rl:26px;
+  --surface:rgba(30,19,51,.72); --surface2:rgba(16,8,25,.92); --scrim:rgba(6,3,12,.78);
+  --r:18px; --rs:12px; --rl:24px;
   --shadow:0 26px 64px -28px rgba(0,0,0,.95);
   --fd:'Unbounded','Trebuchet MS',system-ui,sans-serif;
   --fb:'Manrope','Segoe UI',system-ui,-apple-system,sans-serif;
-  --top:64px; --bgblur:26px;
+  --fm:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --top:62px; --bgblur:26px; --railH:0px;
 }
 [data-theme="mandarin"]{--a1:var(--mandarin); --a2:var(--ember); --a3:var(--gold);}
 [data-theme="frost"]{--a1:var(--frost); --a2:var(--violet); --a3:var(--pine);}
@@ -33,16 +34,16 @@
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;min-height:100vh;background:var(--n900);color:var(--cream);
-  font-family:var(--fb);font-size:16px;line-height:1.55;overflow-x:hidden}
+  font-family:var(--fb);font-size:16px;line-height:1.5;overflow-x:hidden;max-width:100vw}
 body.noscroll{overflow:hidden}
-h1,h2,h3{font-family:var(--fd);font-weight:800;line-height:1.08;margin:0;letter-spacing:-.02em}
+h1,h2,h3{font-family:var(--fd);font-weight:800;line-height:1.1;margin:0;letter-spacing:-.02em}
 p{margin:0}
 a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 ::selection{background:var(--a1);color:#fff}
 *{scrollbar-width:thin;scrollbar-color:var(--a1) var(--n850)}
-::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar{width:9px;height:7px}
 ::-webkit-scrollbar-track{background:var(--n850);border-radius:99px}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--a1),var(--a2));border-radius:99px;border:2px solid var(--n850)}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--a3),var(--a1))}
@@ -83,24 +84,24 @@ button,input,select,textarea{font:inherit;color:inherit}
 @keyframes blink{0%,100%{opacity:.3}45%{opacity:1}}
 
 .topbar{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:60;display:flex;align-items:center;
-  justify-content:space-between;gap:12px;padding:0 clamp(12px,2vw,22px);
-  background:linear-gradient(180deg,rgba(10,5,18,.94),rgba(10,5,18,.72));
+  justify-content:space-between;gap:10px;padding:0 clamp(10px,2vw,20px);
+  background:linear-gradient(180deg,rgba(10,5,18,.95),rgba(10,5,18,.74));
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
-.mark{width:34px;height:34px;flex:0 0 auto;filter:drop-shadow(0 0 10px rgba(255,45,70,.5))}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:0 1 auto;min-width:0}
+.mark{width:32px;height:32px;flex:0 0 auto;filter:drop-shadow(0 0 10px rgba(255,45,70,.5))}
 .mark .horn{fill:none;stroke:var(--a1);stroke-width:3.2;stroke-linecap:round}
 .mark .head{fill:var(--a2);opacity:.9}
 .mark .eye{fill:var(--n900)}
 .mark .beard{stroke:var(--a3);stroke-width:3;stroke-linecap:round}
-.brand-t{font-family:var(--fd);font-weight:800;font-size:14px;letter-spacing:.06em;display:flex;flex-direction:column;line-height:1.1}
-.brand-t i{font-style:normal;font-family:var(--fb);font-weight:600;font-size:10px;letter-spacing:.18em;color:var(--mute)}
-.top-actions{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;justify-content:flex-end}
-.top-count{font-family:var(--fd);font-size:13px;color:var(--mist)}
+.brand-t{font-family:var(--fd);font-weight:800;font-size:13.5px;letter-spacing:.06em;display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.brand-t i{font-style:normal;font-family:var(--fb);font-weight:600;font-size:9.5px;letter-spacing:.16em;color:var(--mute)}
+.top-actions{display:flex;align-items:center;gap:7px;min-width:0;flex:0 0 auto}
+.top-count{font-family:var(--fd);font-size:13px;color:var(--mist);white-space:nowrap}
 .top-count b{color:var(--cream);font-size:17px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border-radius:99px;
-  border:1px solid var(--line2);background:rgba(255,244,230,.05);color:var(--cream);padding:10px 18px;
-  font-weight:700;font-size:14px;transition:transform .16s cubic-bezier(.2,.9,.3,1.3),box-shadow .2s,background .2s,border-color .2s;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border-radius:99px;
+  border:1px solid var(--line2);background:rgba(255,244,230,.05);color:var(--cream);padding:9px 16px;
+  font-weight:700;font-size:13.5px;transition:transform .16s cubic-bezier(.2,.9,.3,1.3),box-shadow .2s,background .2s,border-color .2s;
   text-decoration:none;white-space:nowrap}
 .btn:hover{background:rgba(255,244,230,.11);border-color:var(--a1);transform:translateY(-1px)}
 .btn:active{transform:translateY(0) scale(.98)}
@@ -111,10 +112,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.danger{background:rgba(255,77,94,.16);border-color:rgba(255,77,94,.5);color:#FFC7CD}
 .btn.danger:hover{background:rgba(255,77,94,.28);border-color:var(--danger)}
 .btn.ghost{background:rgba(255,244,230,.04)}
-.btn.tiny{padding:7px 13px;font-size:12.5px}
-.btn.big{width:100%;padding:15px 22px;font-size:16px;font-family:var(--fd)}
+.btn.tiny{padding:7px 12px;font-size:12.5px}
+.btn.big{width:100%;padding:14px 20px;font-size:15px;font-family:var(--fd)}
 .btn.wide{width:100%}
-.btn.icon{width:38px;height:38px;padding:0;border-radius:12px;font-size:15px}
+.btn.icon{width:36px;height:36px;padding:0;border-radius:11px;font-size:15px;flex:0 0 auto}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row.end{justify-content:flex-end}
 .grow{flex:1 1 auto}
@@ -123,9 +124,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 #soundBtn[aria-pressed="false"] .ico-on{display:none}
 #soundBtn[aria-pressed="false"] .ico-off{display:inline}
 
-.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;font-size:11.5px;font-weight:700;
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;
   border:1px solid var(--line2);background:rgba(255,244,230,.05);color:var(--mist);white-space:nowrap}
-.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;flex:0 0 auto}
 .pill.ok{color:var(--ok);border-color:rgba(43,224,138,.4);background:rgba(43,224,138,.1)}
 .pill.bad{color:var(--danger);border-color:rgba(255,77,94,.4);background:rgba(255,77,94,.1)}
 .pill.soft{color:var(--info);border-color:rgba(70,216,255,.35);background:rgba(70,216,255,.09)}
@@ -133,213 +134,293 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pill.ok .dot{animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
-.admin{position:relative;z-index:1;max-width:1720px;margin:0 auto;padding:calc(var(--top) + 18px) clamp(12px,1.6vw,20px) 40px}
-.stats{display:grid;grid-template-columns:minmax(300px,1.1fr) minmax(240px,1fr) minmax(260px,.95fr);gap:14px;margin-bottom:14px}
+.admin{position:relative;z-index:1;max-width:1720px;margin:0 auto;
+  padding:calc(var(--top) + 16px) clamp(10px,1.6vw,20px) calc(28px + var(--railH))}
+.stats{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.95fr);gap:12px;margin-bottom:12px}
 .stat-main,.stat-side,.stat-qr{background:var(--surface);border:1px solid var(--line);border-radius:var(--rl);
-  padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.stat-main{display:flex;gap:18px;align-items:center}
-.ring-wrap{position:relative;width:140px;height:140px;flex:0 0 auto}
+  padding:16px;box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);min-width:0}
+.stat-main{display:flex;gap:16px;align-items:center}
+.ring-wrap{position:relative;width:126px;height:126px;flex:0 0 auto}
 .ring{width:100%;height:100%;transform:rotate(-90deg)}
 .ring-bg{fill:none;stroke:rgba(255,244,230,.09);stroke-width:9}
 .ring-fg{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px var(--a1))}
 .ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring-num b{font-family:var(--fd);font-size:42px;line-height:1}
-.ring-num i{font-style:normal;font-size:11px;color:var(--mute);letter-spacing:.1em;margin-top:3px}
+.ring-num b{font-family:var(--fd);font-size:38px;line-height:1}
+.ring-num i{font-style:normal;font-size:10.5px;color:var(--mute);letter-spacing:.1em;margin-top:3px}
 .stat-txt{min-width:0}
-.stat-txt h1{font-size:22px}
-.stat-txt p{color:var(--mist);font-size:13.5px;margin-top:6px}
-.ticker{margin-top:9px;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat-txt h1{font-size:20px}
+.stat-txt p{color:var(--mist);font-size:13px;margin-top:5px}
+.ticker{margin-top:8px;font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ticker b{color:var(--a3);font-family:var(--fd)}
-.stat-side{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
-.mini{padding:11px 13px;border-radius:var(--rs);background:rgba(10,5,18,.45);border:1px solid var(--line)}
-.mini b{display:block;font-family:var(--fd);font-size:24px;line-height:1.1}
-.mini span{font-size:11px;color:var(--mute)}
-.stat-qr{display:flex;gap:14px;align-items:center}
-.qr-box{flex:0 0 auto;padding:6px;border-radius:14px;background:var(--cream);box-shadow:0 0 0 1px var(--line2),0 10px 26px -12px var(--a1)}
-.qr-box canvas{display:block;border-radius:8px}
-.stat-qr .qr-txt{min-width:0}
-.stat-qr b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.stat-qr code{display:block;font-size:11px;color:var(--a3);word-break:break-all;margin:6px 0 9px;max-height:44px;overflow:auto}
+.stat-side{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:center}
+.mini{padding:10px 12px;border-radius:var(--rs);background:rgba(10,5,18,.45);border:1px solid var(--line);min-width:0}
+.mini b{display:block;font-family:var(--fd);font-size:22px;line-height:1.1}
+.mini span{font-size:10.5px;color:var(--mute);display:block}
+.stat-qr{display:flex;gap:13px;align-items:center}
+.qr-box{flex:0 0 auto;padding:5px;border-radius:13px;background:var(--cream);box-shadow:0 0 0 1px var(--line2),0 10px 26px -12px var(--a1)}
+.qr-box canvas{display:block;border-radius:7px}
+.qr-txt{min-width:0;flex:1 1 auto}
+.qr-txt b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.qr-txt code{display:block;font-size:10.5px;color:var(--a3);word-break:break-all;margin:5px 0 8px;max-height:40px;overflow:auto}
 
-.workspace{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr) 288px;gap:14px;align-items:start}
+.workspace{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) 286px;gap:12px;align-items:start}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--shadow);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;overflow:hidden}
-.panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 17px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.panel-h h2{font-size:16px}
-.hintline{font-size:11.5px;color:var(--mute)}
-.panel-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;border-top:1px solid var(--line);flex-wrap:wrap}
-.toolbar{padding:12px 15px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
-.sel{width:100%;padding:9px 30px 9px 12px;border-radius:var(--rs);background:rgba(10,5,18,.6);border:1.5px solid var(--line2);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:13px 15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panel-h h2{font-size:15px}
+.hintline{font-size:11px;color:var(--mute);line-height:1.35}
+.panel-f{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.toolbar{padding:11px 14px;display:flex;flex-direction:column;gap:7px;border-bottom:1px solid var(--line)}
+.sel{width:100%;padding:9px 28px 9px 11px;border-radius:var(--rs);background:rgba(10,5,18,.6);border:1.5px solid var(--line2);
   font-size:13px;font-weight:600;cursor:pointer;appearance:none;-webkit-appearance:none;
   background-image:linear-gradient(45deg,transparent 50%,var(--a3) 50%),linear-gradient(135deg,var(--a3) 50%,transparent 50%);
-  background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 .sel:focus{outline:none;border-color:var(--a1)}
-.sel.sm{padding:7px 26px 7px 10px;font-size:12px}
+.sel.sm{padding:7px 24px 7px 10px;font-size:12px}
 .sel option{background:var(--n800);color:var(--cream)}
-.bulkbar{display:flex;align-items:center;gap:7px;padding:9px 14px;flex-wrap:wrap;
+.bulkbar{display:flex;align-items:center;gap:6px;padding:8px 13px;flex-wrap:wrap;
   background:linear-gradient(90deg,rgba(255,45,70,.16),rgba(139,92,255,.12));border-bottom:1px solid var(--line)}
-.bulkbar b{font-size:12px;margin-right:auto}
-.wordlist{max-height:min(56vh,620px);overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
-.wrow{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:var(--rs);background:rgba(10,5,18,.42);
-  border:1px solid transparent;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.bulkbar b{font-size:11.5px;margin-right:auto}
+.wordlist{max-height:min(54vh,600px);overflow-y:auto;padding:7px;display:flex;flex-direction:column;gap:5px}
+.wrow{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:var(--rs);background:rgba(10,5,18,.42);
+  border:1px solid transparent;cursor:pointer;transition:background .16s,border-color .16s,transform .16s;min-width:0}
 .wrow:hover{background:rgba(255,244,230,.07);border-color:var(--line2)}
 .wrow.is-sel{border-color:var(--a1);background:rgba(255,45,70,.12)}
 .wrow.is-res{opacity:.78}
 .wrow.dragging{opacity:.4}
 .wrow.over{border-color:var(--a3);transform:translateY(2px)}
-.drag{cursor:grab;color:var(--mute);font-size:14px;user-select:none}
+.drag{cursor:grab;color:var(--mute);font-size:13px;user-select:none;flex:0 0 auto}
 .rowsel{width:15px;height:15px;accent-color:var(--a1);cursor:pointer;flex:0 0 auto}
-.nbadge{flex:0 0 auto;min-width:27px;height:24px;padding:0 6px;border-radius:8px;display:grid;place-items:center;
-  font-family:var(--fd);font-size:12px;background:linear-gradient(140deg,var(--a1),var(--a2));color:#fff}
+.nbadge{flex:0 0 auto;min-width:26px;height:23px;padding:0 5px;border-radius:8px;display:grid;place-items:center;
+  font-family:var(--fd);font-size:11.5px;background:linear-gradient(140deg,var(--a1),var(--a2));color:#fff}
 .nbadge.res{background:rgba(255,244,230,.12);color:var(--mist)}
 .wtext{min-width:0;flex:1 1 auto;display:flex;flex-direction:column}
-.wtext b{font-family:var(--fd);font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wtext em{font-style:normal;font-size:11px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rev{color:var(--warn);font-style:normal;margin-left:5px;font-size:9px;vertical-align:middle}
-.fl{color:var(--gold);font-style:normal;margin-left:4px;font-size:10px;vertical-align:middle}
+.wtext b{font-family:var(--fd);font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wtext em{font-style:normal;font-size:10.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rev{color:var(--warn);font-style:normal;margin-left:4px;font-size:9px;vertical-align:middle}
+.fl{color:var(--gold);font-style:normal;margin-left:3px;font-size:10px;vertical-align:middle}
 .wacts{display:flex;gap:3px;flex:0 0 auto}
-.mini-b{width:24px;height:24px;border-radius:7px;border:1px solid var(--line);cursor:pointer;background:transparent;
+.mini-b{width:23px;height:23px;border-radius:7px;border:1px solid var(--line);cursor:pointer;background:transparent;
   color:var(--mist);font-size:11px;display:grid;place-items:center;transition:all .15s}
 .mini-b:hover{background:var(--a1);color:#fff;border-color:transparent}
-.empty{padding:26px 16px;text-align:center;color:var(--mute);font-size:13px}
-.checkline{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mist);cursor:pointer}
+.empty{padding:22px 14px;text-align:center;color:var(--mute);font-size:12.5px}
+.checkline{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mist);cursor:pointer}
 .checkline input{accent-color:var(--a1)}
-.seg{display:flex;gap:3px;padding:3px;border-radius:99px;background:rgba(10,5,18,.6);border:1px solid var(--line)}
-.seg-b{border:0;background:transparent;color:var(--mute);padding:6px 13px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;transition:all .18s}
+.seg{display:flex;gap:3px;padding:3px;border-radius:99px;background:rgba(10,5,18,.6);border:1px solid var(--line);flex-wrap:wrap}
+.seg-b{border:0;background:transparent;color:var(--mute);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;transition:all .18s}
 .seg-b:hover{color:var(--cream)}
 .seg-b.is-on{background:linear-gradient(120deg,var(--a1),var(--a2));color:#fff}
-.letter-scroll{max-height:min(64vh,760px);overflow-y:auto;padding:clamp(18px,2.4vw,34px)}
+.letter-scroll{max-height:min(62vh,740px);overflow-y:auto;padding:clamp(15px,2.2vw,30px)}
 
-.letter{--lsize:20px;--lh:1.7;--wglow:.55;font-size:var(--lsize);line-height:var(--lh);max-width:74ch;margin:0 auto}
-.letter .sec{margin-bottom:2.2em}
+.letter{--lsize:20px;--lh:1.7;--wglow:.55;font-size:var(--lsize);line-height:var(--lh);max-width:74ch;margin:0 auto;overflow-wrap:anywhere}
+.letter .sec{margin-bottom:2.1em}
 .letter .sec:last-child{margin-bottom:0}
-.letter .ltitle{font-family:var(--fd);font-size:.72em;letter-spacing:.24em;text-transform:uppercase;color:var(--a3);
-  margin-bottom:1.1em;display:flex;align-items:center;gap:12px}
+.letter .ltitle{font-family:var(--fd);font-size:.7em;letter-spacing:.22em;text-transform:uppercase;color:var(--a3);
+  margin-bottom:1em;display:flex;align-items:center;gap:11px}
 .letter .ltitle::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--a1),transparent)}
-.letter .lp{margin:0 0 .85em}
-.letter .lp.salute{font-family:var(--fd);font-size:1.18em;font-weight:600}
-.letter ul{list-style:none;margin:0 0 .9em;padding:0}
-.letter li{position:relative;padding-left:1.3em;margin-bottom:.32em}
+.letter .lp{margin:0 0 .8em}
+.letter .lp.salute{font-family:var(--fd);font-size:1.15em;font-weight:600}
+.letter ul{list-style:none;margin:0 0 .85em;padding:0}
+.letter li{position:relative;padding-left:1.25em;margin-bottom:.3em}
 .letter li::before{content:"—";position:absolute;left:0;color:var(--a1)}
-.letter .sign{font-family:var(--fd);color:var(--mist);font-size:.9em;margin-top:1.1em}
+.letter .sign{font-family:var(--fd);color:var(--mist);font-size:.88em;margin-top:1em}
 mark.w{background:linear-gradient(120deg,rgba(255,45,70,.26),rgba(255,79,216,.22));color:var(--cream);
-  padding:.06em .38em;border-radius:.34em;font-weight:700;cursor:pointer;border:1px solid rgba(255,244,230,.18);
+  padding:.05em .36em;border-radius:.34em;font-weight:700;cursor:pointer;border:1px solid rgba(255,244,230,.18);
   box-shadow:0 0 calc(18px * var(--wglow)) rgba(255,45,70,calc(.7 * var(--wglow)));
   transition:transform .16s,box-shadow .2s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 mark.w:hover{transform:translateY(-1px);box-shadow:0 0 26px rgba(255,79,216,.75)}
-mark.w sup{font-size:.5em;color:var(--a3);margin-left:.28em;font-weight:800;vertical-align:super}
+mark.w sup{font-size:.5em;color:var(--a3);margin-left:.26em;font-weight:800;vertical-align:super}
 .letter.no-hl mark.w{background:transparent;border-color:transparent;box-shadow:none;color:var(--a3);padding:0 .1em}
 .letter.no-num mark.w sup{display:none}
-.blank{display:inline-block;min-width:5.4em;border-bottom:2px dashed rgba(255,158,44,.6);color:var(--warn);
-  text-align:center;font-size:.72em;letter-spacing:.14em;cursor:help;padding:0 .3em}
+.blank{display:inline-block;min-width:5em;border-bottom:2px dashed rgba(255,158,44,.6);color:var(--warn);
+  text-align:center;font-size:.7em;letter-spacing:.12em;cursor:help;padding:0 .28em}
 .blank i{font-style:normal;font-weight:800;opacity:.85}
 .letter.no-num .blank i{display:none}
 
-.rail{position:sticky;top:calc(var(--top) + 14px);background:var(--surface2);border:1px solid var(--line);border-radius:var(--rl);
-  box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden}
-.rail-h{padding:13px 16px;font-family:var(--fd);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--a3);border-bottom:1px solid var(--line)}
-.rail-scroll{padding:14px 16px;display:flex;flex-direction:column;gap:13px;max-height:calc(100vh - var(--top) - 90px);overflow-y:auto}
-.ctl{display:flex;flex-direction:column;gap:7px}
-.ctl>span{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.rail{position:sticky;top:calc(var(--top) + 12px);background:var(--surface2);border:1px solid var(--line);border-radius:var(--rl);
+  box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden;min-width:0}
+.rail-h{padding:12px 15px;font-family:var(--fd);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--a3);border-bottom:1px solid var(--line)}
+.rail-scroll{padding:13px 15px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - var(--top) - 84px);overflow-y:auto}
+.ctl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ctl>span{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;gap:7px}
 .ctl>span b{color:var(--a3);font-family:var(--fd)}
 .ctl.switchline{flex-direction:row;align-items:center;justify-content:space-between}
-.ctl.inline{flex-direction:row;align-items:center;gap:9px}
+.ctl.inline{flex-direction:row;align-items:center;gap:8px}
 .ctl.inline>span{white-space:nowrap}
-.ctl.inline input[type=range]{width:110px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer}
+.ctl.inline input[type=range]{width:104px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));opacity:.85}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;margin-top:-6px;
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;margin-top:-5.5px;
   background:var(--cream);border:2px solid var(--a1);box-shadow:0 0 12px var(--a1);transition:transform .15s}
 input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
 input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3))}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--cream);border:2px solid var(--a1);box-shadow:0 0 12px var(--a1)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--cream);border:2px solid var(--a1);box-shadow:0 0 12px var(--a1)}
 input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;border-radius:99px}
-.sw{appearance:none;-webkit-appearance:none;width:42px;height:23px;border-radius:99px;flex:0 0 auto;background:rgba(255,244,230,.12);
+.sw{appearance:none;-webkit-appearance:none;width:40px;height:22px;border-radius:99px;flex:0 0 auto;background:rgba(255,244,230,.12);
   border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .2s}
-.sw::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--mist);
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--mist);
   transition:transform .22s cubic-bezier(.2,.9,.3,1.4),background .2s}
 .sw:checked{background:linear-gradient(120deg,var(--a1),var(--a2));border-color:transparent}
-.sw:checked::after{transform:translateX(19px);background:#fff}
+.sw:checked::after{transform:translateX(18px);background:#fff}
 .sw:focus-visible{outline:2px solid var(--a3);outline-offset:3px}
-.rail-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:5px;border-top:1px solid var(--line)}
+.rail-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:5px;border-top:1px solid var(--line)}
 .rail-btns .wide{grid-column:1/-1}
 
 .drawer,.modal{position:fixed;inset:0;z-index:120}
 .drawer-scrim,.modal-scrim{position:absolute;inset:0;background:var(--scrim);backdrop-filter:blur(6px);animation:fade .2s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--n800);border-left:1px solid var(--line2);
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,94vw);background:var(--n800);border-left:1px solid var(--line2);
   box-shadow:-30px 0 70px -30px #000;display:flex;flex-direction:column;animation:slideIn .26s cubic-bezier(.2,.8,.2,1)}
 @keyframes slideIn{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
-.drawer-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);font-family:var(--fd);font-size:14px}
-.drawer-body{padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-.dnum{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.drawer-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line);font-family:var(--fd);font-size:13.5px}
+.drawer-body{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
+.dnum{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dnum b{font-family:var(--fd);font-size:16px;color:var(--cream)}
-.dword{font-family:var(--fd);font-size:30px;line-height:1.15;word-break:break-word;
+.dword{font-family:var(--fd);font-size:28px;line-height:1.15;word-break:break-word;
   background:linear-gradient(100deg,var(--a1),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.dmeta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:6px 0 0;font-size:13px}
-.dmeta dt{color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
-.dmeta dd{margin:0;color:var(--mist)}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
-.lbl{display:block;font-family:var(--fb);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:6px 0 2px}
-.plain{width:100%;padding:11px 14px;border-radius:var(--rs);background:rgba(10,5,18,.55);border:1.5px solid var(--line2);font-size:15px;transition:border-color .2s,box-shadow .2s}
+.dmeta{display:grid;grid-template-columns:auto 1fr;gap:5px 13px;margin:5px 0 0;font-size:12.5px}
+.dmeta dt{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.dmeta dd{margin:0;color:var(--mist);min-width:0;overflow-wrap:anywhere}
+.mono{font-family:var(--fm);font-size:11px}
+.lbl{display:block;font-family:var(--fb);font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:5px 0 2px}
+.plain{width:100%;padding:10px 13px;border-radius:var(--rs);background:rgba(10,5,18,.55);border:1.5px solid var(--line2);font-size:14.5px;transition:border-color .2s,box-shadow .2s}
 .plain:focus{outline:none;border-color:var(--a3);box-shadow:0 0 0 3px rgba(70,216,255,.14)}
-.plain.sm{padding:8px 11px;font-size:13px}
-.msg{min-height:19px;font-size:12.5px;color:var(--mute)}
+.plain.sm{padding:8px 10px;font-size:12.5px}
+.msg{min-height:18px;font-size:12px;color:var(--mute)}
 .msg.bad{color:var(--danger)} .msg.warn{color:var(--warn)} .msg.good{color:var(--ok)}
-.modal{display:grid;place-items:center;padding:16px}
-.modal-card{position:relative;width:min(560px,96vw);max-height:88vh;overflow-y:auto;background:var(--n800);border:1px solid var(--line2);
+.modal{display:grid;place-items:center;padding:14px}
+.modal-card{position:relative;width:min(560px,96vw);max-height:90vh;overflow-y:auto;background:var(--n800);border:1px solid var(--line2);
   border-radius:var(--rl);box-shadow:var(--shadow);animation:pop .24s cubic-bezier(.2,.9,.3,1.2)}
 .modal-card.small{width:min(400px,96vw)}
+.modal-card.wide{width:min(1120px,97vw)}
 @keyframes pop{from{transform:scale(.96) translateY(8px);opacity:0}to{transform:none;opacity:1}}
-.modal-body{padding:18px;display:flex;flex-direction:column;gap:10px}
+.modal-body{padding:16px;display:flex;flex-direction:column;gap:9px}
+
+.ed-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.ed-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ed-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.ed-col{display:flex;flex-direction:column;gap:9px;min-width:0}
+.ta{width:100%;min-height:300px;resize:vertical;padding:12px 13px;border-radius:var(--rs);background:rgba(10,5,18,.66);
+  border:1.5px solid var(--line2);font-family:var(--fm);font-size:12.5px;line-height:1.6;color:var(--cream);tab-size:2}
+.ta:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 3px rgba(255,45,70,.14)}
+.ed-tools{display:flex;gap:6px;flex-wrap:wrap}
+.ed-check{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chk{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:700;border:1px solid var(--line2)}
+.chk.ok{color:var(--ok);border-color:rgba(43,224,138,.4);background:rgba(43,224,138,.09)}
+.chk.bad{color:var(--danger);border-color:rgba(255,77,94,.45);background:rgba(255,77,94,.1)}
+.chk.warn{color:var(--warn);border-color:rgba(255,158,44,.45);background:rgba(255,158,44,.1)}
+.ed-preview{border:1px solid var(--line);border-radius:var(--rs);background:rgba(10,5,18,.4);padding:14px;max-height:420px;overflow-y:auto}
+.ed-preview .letter{--lsize:14px;--lh:1.6}
+.ed-foot{display:flex;gap:7px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:11px}
+.ed-foot .grow{flex:1 1 auto}
 
 .proj{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;
   background:radial-gradient(120% 90% at 15% 0%,#1c0a2e,transparent 60%),radial-gradient(100% 80% at 85% 100%,#2b0b1d,transparent 60%),var(--n900)}
-.proj-bar{display:flex;align-items:center;gap:14px;padding:11px 18px;border-bottom:1px solid var(--line);background:rgba(10,5,18,.7);flex-wrap:wrap}
-.proj-bar b{font-family:var(--fd);font-size:12px;letter-spacing:.16em;color:var(--a3);margin-right:auto}
-.proj-scroll{flex:1;overflow-y:auto;padding:clamp(24px,5vh,70px) clamp(18px,6vw,90px)}
+.proj-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:rgba(10,5,18,.7);flex-wrap:wrap}
+.proj-bar b{font-family:var(--fd);font-size:11.5px;letter-spacing:.14em;color:var(--a3);margin-right:auto}
+.proj-scroll{flex:1;overflow-y:auto;padding:clamp(20px,5vh,64px) clamp(16px,6vw,86px)}
 .proj-letter{max-width:24ch;font-size:34px}
-.proj-letter .sec{margin-bottom:2.4em}
+.proj-letter .sec{margin-bottom:2.3em}
 .proj-progress{height:4px;background:rgba(255,244,230,.08)}
 .proj-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));transition:width .12s linear}
 
-.toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;
-  align-items:center;pointer-events:none;width:min(520px,94vw)}
-.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:99px;background:var(--n750);
-  border:1px solid var(--line2);box-shadow:var(--shadow);font-size:13.5px;font-weight:600;animation:toastIn .26s cubic-bezier(.2,.9,.3,1.3);max-width:100%}
+.toasts{position:fixed;left:50%;bottom:calc(20px + var(--railH));transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;
+  gap:7px;align-items:center;pointer-events:none;width:min(520px,94vw)}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:11px;padding:10px 15px;border-radius:99px;background:var(--n750);
+  border:1px solid var(--line2);box-shadow:var(--shadow);font-size:13px;font-weight:600;animation:toastIn .26s cubic-bezier(.2,.9,.3,1.3);max-width:100%}
 .toast.ok{border-color:rgba(43,224,138,.5)} .toast.warn{border-color:rgba(255,158,44,.5)} .toast.bad{border-color:rgba(255,77,94,.55)}
 .toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.toast button{border:0;background:linear-gradient(120deg,var(--a1),var(--a2));color:#fff;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:800;cursor:pointer;flex:0 0 auto}
+.toast button{border:0;background:linear-gradient(120deg,var(--a1),var(--a2));color:#fff;padding:5px 11px;border-radius:99px;font-size:11.5px;font-weight:800;cursor:pointer;flex:0 0 auto}
 @keyframes toastIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 
 @media (max-width:1240px){
-  .stats{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .stat-qr{grid-column:1/-1}
-  .workspace{grid-template-columns:minmax(280px,330px) minmax(0,1fr)}
-  .rail{grid-column:1/-1;position:sticky;top:calc(var(--top) + 10px)}
-  .rail-scroll{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;max-height:none;gap:16px;align-items:flex-end}
-  .rail-scroll>.ctl{min-width:172px;flex:0 0 auto}
-  .rail-btns{grid-template-columns:repeat(4,minmax(96px,1fr));border-top:0;padding-top:0;min-width:420px}
+  .workspace{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+  .rail{grid-column:1/-1;position:sticky;top:calc(var(--top) + 8px)}
+  .rail-scroll{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;max-height:none;gap:14px;align-items:flex-end}
+  .rail-scroll>.ctl{min-width:168px;flex:0 0 auto}
+  .rail-btns{grid-template-columns:repeat(4,minmax(94px,1fr));border-top:0;padding-top:0;min-width:400px}
+  .ed-grid{grid-template-columns:minmax(0,1fr)}
+  .ed-preview{max-height:280px}
 }
 @media (max-width:860px){
-  :root{--top:58px}
-  .brand-t{font-size:12px}
-  .workspace{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr}
-  .wordlist{max-height:44vh}
-  .letter-scroll{max-height:none}
-  .admin{padding-bottom:150px}
-  .rail{position:fixed;left:0;right:0;bottom:0;top:auto;border-radius:20px 20px 0 0;z-index:70;border-left:0;border-right:0;border-bottom:0}
-  .rail-h{padding:9px 14px;font-size:10.5px}
-  .rail-scroll{padding:10px 14px 14px;gap:14px}
-  .rail-scroll>.ctl{min-width:158px}
-  .rail-btns{min-width:340px;grid-template-columns:repeat(3,minmax(90px,1fr))}
-  .toasts{bottom:170px}
-  .proj-bar{gap:9px;padding:9px 12px}
-  .proj-bar b{width:100%;margin:0}
-  .ctl.inline input[type=range]{width:84px}
+  :root{--top:54px;--railH:104px}
+  body{font-size:15px}
+  .brand-t{font-size:11.5px}
+  .brand-t i{font-size:8.5px}
+  .mark{width:27px;height:27px}
+  .top-actions{gap:5px}
+  .top-actions .btn.tiny{padding:0;width:34px;height:34px;border-radius:10px;font-size:14px}
+  .top-actions .btn.tiny .lbl{display:none}
+  .top-count{font-size:11.5px}
+  .top-count b{font-size:15px}
+  #demoPill,#statusPill{display:none}
+  .admin{padding:calc(var(--top) + 10px) 10px calc(18px + var(--railH))}
+  .stats{grid-template-columns:minmax(0,1fr);gap:9px;margin-bottom:9px}
+  .stat-main,.stat-side,.stat-qr{padding:12px;border-radius:18px}
+  .stat-main{gap:12px}
+  .ring-wrap{width:82px;height:82px}
+  .ring-num b{font-size:26px}
+  .ring-num i{font-size:9px}
+  .stat-txt h1{font-size:16px}
+  .stat-txt p{font-size:12px;margin-top:3px}
+  .ticker{font-size:11.5px;margin-top:5px}
+  .stat-side{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .mini{padding:8px 7px}
+  .mini b{font-size:17px}
+  .mini span{font-size:8.5px;line-height:1.2}
+  .qr-box canvas{width:76px!important;height:76px!important}
+  .qr-txt b{font-size:10px}
+  .qr-txt code{font-size:9.5px;max-height:32px;margin:4px 0 6px}
+  .workspace{grid-template-columns:minmax(0,1fr);gap:9px}
+  .panel{border-radius:18px}
+  .panel-h{padding:10px 12px;gap:7px}
+  .panel-h h2{font-size:13.5px}
+  .panel-f{padding:8px 11px}
+  .hintline{font-size:10px}
+  .toolbar{padding:9px 11px;gap:6px}
+  .wordlist{max-height:38vh;padding:6px;gap:4px}
+  .wrow{padding:7px 8px;gap:7px}
+  .wtext b{font-size:12.5px}
+  .wtext em{font-size:9.5px}
+  .nbadge{min-width:23px;height:21px;font-size:10.5px}
+  .mini-b{width:21px;height:21px;font-size:10px}
+  .drag{font-size:12px}
+  .letter-scroll{max-height:none;padding:13px}
+  .seg-b{padding:5px 10px;font-size:11px}
+  .rail{position:fixed;left:0;right:0;bottom:0;top:auto;border-radius:16px 16px 0 0;z-index:70;
+    border-left:0;border-right:0;border-bottom:0;box-shadow:0 -18px 40px -22px #000}
+  .rail-h{display:none}
+  .rail-scroll{padding:9px 10px calc(9px + env(safe-area-inset-bottom));gap:11px;align-items:center}
+  .rail-scroll>.ctl{min-width:126px}
+  .ctl>span{font-size:9.5px}
+  .ctl.switchline{min-width:118px}
+  .rail-btns{display:flex;gap:5px;min-width:0;flex:0 0 auto}
+  .rail-btns .btn{padding:7px 10px;font-size:11.5px}
+  .rail-btns .wide{width:auto}
+  .modal{padding:8px}
+  .modal-card{max-height:92vh;border-radius:18px}
+  .modal-card.wide{width:100vw;max-width:100vw;border-radius:18px}
+  .ed-body{padding:11px 12px 13px;gap:10px}
+  .ed-top{grid-template-columns:minmax(0,1fr);gap:8px}
+  .ta{min-height:210px;font-size:12px}
+  .ed-preview{max-height:230px;padding:11px}
+  .ed-preview .letter{--lsize:13px}
+  .ed-foot{gap:6px}
+  .ed-foot .btn{padding:8px 12px;font-size:12px}
+  .drawer-panel{width:100vw;border-left:0}
+  .proj-bar{gap:8px;padding:8px 11px}
+  .proj-bar b{width:100%;margin:0;font-size:10.5px}
+  .ctl.inline input[type=range]{width:78px}
   .proj-letter{max-width:100%}
-  .stat-main{flex-direction:column;text-align:center}
+  .proj-scroll{padding:18px 14px}
+}
+@media (max-width:400px){
+  .stat-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mini span{font-size:9px}
+  .brand-t i{display:none}
+  .top-count{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -403,15 +484,16 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
       <circle cx="21" cy="22" r="1.6" class="eye"/><circle cx="27" cy="22" r="1.6" class="eye"/>
       <path d="M24 32v7" class="beard"/>
     </svg>
-    <span class="brand-t">ПУЛЬТ КОЗЫ<i>37 МЕСТ</i></span>
+    <span class="brand-t">ПУЛЬТ КОЗЫ<i>37 МЕСТ · 13 ПИСЕМ</i></span>
   </a>
   <div class="top-actions">
-    <span class="pill demo" id="demoPill" hidden><i class="dot"></i><span>демо-набор</span></span>
+    <span class="pill demo" id="demoPill" hidden><i class="dot"></i><span>демо</span></span>
     <span class="pill" id="statusPill"><i class="dot"></i><span>—</span></span>
     <span class="top-count"><b id="topCount">0</b>/37</span>
     <button class="btn icon" id="soundBtn" type="button" aria-pressed="true" title="Звук включён"><span class="ico-on">♪</span><span class="ico-off">✕</span><span class="sr">Звук</span></button>
-    <button class="btn ghost tiny" id="connBtn" type="button">Подключение</button>
-    <button class="btn primary tiny" id="projBtn" type="button">Проекция</button>
+    <button class="btn ghost tiny" id="edOpenBtn" type="button" title="Редактор текста">✎<span class="lbl">Текст</span></button>
+    <button class="btn ghost tiny" id="connBtn" type="button" title="Подключение">⇄<span class="lbl">Подключение</span></button>
+    <button class="btn primary tiny" id="projBtn" type="button" title="Проекция">▶<span class="lbl">Проекция</span></button>
   </div>
 </header>
 
@@ -436,10 +518,10 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
       </div>
     </div>
     <div class="stat-side">
-      <div class="mini"><b id="statFilled">0</b><span>мест в письме закрыто</span></div>
+      <div class="mini"><b id="statFilled">0</b><span>мест закрыто</span></div>
       <div class="mini"><b id="statEmpty">37</b><span>пустых мест</span></div>
-      <div class="mini"><b id="statReserve">0</b><span>слов в резерве</span></div>
-      <div class="mini"><b id="statFlag">0</b><span>помечено на проверку</span></div>
+      <div class="mini"><b id="statReserve">0</b><span>в резерве</span></div>
+      <div class="mini"><b id="statFlag">0</b><span>на проверку</span></div>
     </div>
     <div class="stat-qr">
       <div class="qr-box"><canvas id="qrCanvas" width="120" height="120" aria-label="QR-код гостевой страницы"></canvas></div>
@@ -487,7 +569,7 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
         <button class="btn ghost tiny" id="bulkClear" type="button">Снять</button>
       </div>
       <div class="wordlist" id="wordList" tabindex="0"></div>
-      <p class="empty" id="wordsEmpty" hidden>Пока ни одного слова. Как только гость отправит слово — оно появится здесь.</p>
+      <p class="empty" id="wordsEmpty" hidden>Пока ни одного слова.</p>
       <div class="panel-f">
         <label class="checkline"><input type="checkbox" id="selAll"><span>Выбрать всё видимое</span></label>
         <button class="btn ghost tiny" id="clearAllBtn" type="button">Очистить всё</button>
@@ -497,15 +579,18 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     <section class="panel letterwrap">
       <div class="panel-h">
         <h2 id="letterTitle">Письмо Козе + Ответ Козы</h2>
-        <div class="seg" role="tablist">
-          <button class="seg-b" data-tab="letter" type="button" role="tab">Письмо</button>
-          <button class="seg-b" data-tab="answer" type="button" role="tab">Ответ</button>
-          <button class="seg-b is-on" data-tab="both" type="button" role="tab">Всё</button>
+        <div class="row" style="gap:6px">
+          <div class="seg" role="tablist">
+            <button class="seg-b" data-tab="letter" type="button" role="tab">Письмо</button>
+            <button class="seg-b" data-tab="answer" type="button" role="tab">Ответ</button>
+            <button class="seg-b is-on" data-tab="both" type="button" role="tab">Всё</button>
+          </div>
+          <button class="btn ghost tiny" id="edOpenBtn2" type="button">✎ Редактировать</button>
         </div>
       </div>
       <div class="letter-scroll"><article class="letter" id="letterBox"></article></div>
       <div class="panel-f">
-        <span class="hintline">Клик по слову в тексте — карточка слова. Пустое место подсвечено.</span>
+        <span class="hintline" id="tplInfo">—</span>
         <button class="btn ghost tiny" id="copyBtn2" type="button">Копировать текст</button>
       </div>
     </section>
@@ -518,17 +603,17 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
           <select id="themeSel" class="sel">
             <option value="night">Ночь и огонь</option><option value="mandarin">Мандарин</option><option value="frost">Мороз</option>
           </select></label>
-        <label class="ctl"><span>Размер текста <b id="sizeV">20</b></span><input id="sizeR" type="range" min="14" max="40" step="1" value="20"></label>
+        <label class="ctl"><span>Размер <b id="sizeV">20</b></span><input id="sizeR" type="range" min="13" max="40" step="1" value="20"></label>
         <label class="ctl"><span>Интерлиньяж <b id="lhV">1.70</b></span><input id="lhR" type="range" min="1.2" max="2.4" step="0.05" value="1.7"></label>
-        <label class="ctl"><span>Свечение слов <b id="glowV">55</b></span><input id="glowR" type="range" min="0" max="100" step="1" value="55"></label>
-        <label class="ctl switchline"><span>Подсветка слов</span><input id="hlT" type="checkbox" class="sw" checked></label>
-        <label class="ctl switchline"><span>Номера мест</span><input id="numT" type="checkbox" class="sw" checked></label>
+        <label class="ctl"><span>Свечение <b id="glowV">55</b></span><input id="glowR" type="range" min="0" max="100" step="1" value="55"></label>
+        <label class="ctl switchline"><span>Подсветка</span><input id="hlT" type="checkbox" class="sw" checked></label>
+        <label class="ctl switchline"><span>Номера</span><input id="numT" type="checkbox" class="sw" checked></label>
         <label class="ctl"><span>Снег <b id="snowV">70</b></span><input id="snowR" type="range" min="0" max="160" step="2" value="70"></label>
-        <label class="ctl"><span>Мягкость фона <b id="blurV">26</b></span><input id="blurR" type="range" min="0" max="60" step="1" value="26"></label>
+        <label class="ctl"><span>Мягкость <b id="blurV">26</b></span><input id="blurR" type="range" min="0" max="60" step="1" value="26"></label>
         <label class="ctl"><span>Автоскролл <b id="scrollV">28</b></span><input id="scrollR" type="range" min="0" max="100" step="1" value="28"></label>
         <div class="rail-btns">
-          <button class="btn ghost tiny" id="playBtn" type="button">▶ Телепромптер</button>
-          <button class="btn ghost tiny" id="shuffleBtn" type="button">⤨ Перемешать</button>
+          <button class="btn ghost tiny" id="playBtn" type="button">▶ Промптер</button>
+          <button class="btn ghost tiny" id="shuffleBtn" type="button">⤨ Мешать</button>
           <button class="btn ghost tiny" id="resetBtn" type="button">↺ Сброс</button>
           <button class="btn ghost tiny" id="txtBtn" type="button">↓ .txt</button>
           <button class="btn ghost tiny" id="csvBtn" type="button">↓ .csv</button>
@@ -548,12 +633,57 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
   </div>
 </div>
 
+<div class="modal" id="edModal" hidden>
+  <div class="modal-scrim" data-close></div>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-label="Редактор текста письма">
+    <div class="drawer-h"><b>Редактор текста · письмо и ответ</b><button class="btn icon" data-close type="button">✕</button></div>
+    <div class="ed-body">
+      <div class="ed-top">
+        <label class="ctl"><span>Вариант</span><select id="edVariant" class="sel"></select></label>
+        <label class="ctl"><span>Название</span><input id="edName" class="plain sm" maxlength="40"></label>
+        <label class="ctl"><span>Подпись</span><input id="edTag" class="plain sm" maxlength="40"></label>
+      </div>
+      <div class="ed-grid">
+        <div class="ed-col">
+          <div class="seg" id="edSeg">
+            <button class="seg-b is-on" data-part="letter" type="button">Письмо · места 1–24</button>
+            <button class="seg-b" data-part="answer" type="button">Ответ · места 25–37</button>
+          </div>
+          <label class="ctl"><span>Заголовок части</span><input id="edTitle" class="plain sm" maxlength="60"></label>
+          <textarea id="edText" class="ta" spellcheck="false" aria-label="Текст части письма"></textarea>
+          <div class="ed-tools">
+            <button class="btn ghost tiny" id="edInsert" type="button">＋ Место</button>
+            <button class="btn ghost tiny" id="edRenum" type="button">⇄ Перенумеровать</button>
+            <button class="btn ghost tiny" id="edFactory" type="button">↺ Заводской текст</button>
+            <button class="btn ghost tiny" id="edCopy" type="button">⧉ Копировать</button>
+          </div>
+          <p class="hintline">Разметка: <b>!</b> обращение · <b>-</b> пункт списка · <b>~</b> подпись · <b>{{7}}</b> место для слова гостя. Пустая строка — новый абзац. Слова ставятся в форму «какой?» (мужской род), поэтому рядом с местом должно идти существительное мужского рода: «{{9}} будильник», «чтобы кот был {{10}}».</p>
+          <p class="msg" id="edMsg" role="status"></p>
+        </div>
+        <div class="ed-col">
+          <div class="ed-check" id="edCheck"></div>
+          <div class="ed-preview"><article class="letter" id="edPreview"></article></div>
+        </div>
+      </div>
+      <div class="ed-foot">
+        <button class="btn primary" id="edSave" type="button">Сохранить</button>
+        <button class="btn ghost" id="edSaveAs" type="button">Сохранить как новый</button>
+        <button class="btn danger" id="edDelete" type="button">Удалить вариант</button>
+        <span class="grow"></span>
+        <button class="btn ghost tiny" id="edExport" type="button">↓ JSON</button>
+        <button class="btn ghost tiny" id="edImport" type="button">↑ JSON</button>
+        <input type="file" id="edFile" accept="application/json,.json" hidden>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="connModal" hidden>
   <div class="modal-scrim" data-close></div>
   <div class="modal-card" role="dialog" aria-modal="true" aria-label="Подключение к Google Sheets">
     <div class="drawer-h"><b>Подключение к Google Sheets</b><button class="btn icon" data-close type="button">✕</button></div>
     <div class="modal-body">
-      <p class="hintline">Пусто = локальный режим: слова живут в этом браузере и синхронизируются с гостевой страницей в соседней вкладке. Вставь адрес веб-приложения Apps Script — и слова пойдут в таблицу.</p>
+      <p class="hintline">Пусто = локальный режим: слова живут в этом браузере и синхронизируются с гостевой страницей в соседней вкладке. Вставь адрес веб-приложения Apps Script — и слова пойдут в общую таблицу со всех телефонов.</p>
       <label class="lbl" for="endpoint">Адрес веб-приложения (/exec)</label>
       <input id="endpoint" class="plain" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
       <label class="lbl" for="adminToken">Токен ведущего (ADMIN_TOKEN из Code.gs)</label>
@@ -603,11 +733,11 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
 <section class="proj" id="proj" hidden aria-label="Режим проекции">
   <div class="proj-bar">
     <b>ПРОЕКЦИЯ · читай вслух</b>
-    <label class="ctl inline"><span>Кегль</span><input id="projSize" type="range" min="22" max="72" step="1" value="34"></label>
+    <label class="ctl inline"><span>Кегль</span><input id="projSize" type="range" min="20" max="72" step="1" value="34"></label>
     <label class="ctl inline"><span>Скорость</span><input id="projSpeed" type="range" min="0" max="100" step="1" value="28"></label>
     <button class="btn ghost tiny" id="projPlay" type="button">▶ Пуск</button>
     <button class="btn ghost tiny" id="projTop" type="button">↑ В начало</button>
-    <button class="btn primary tiny" id="projExit" type="button">Выйти (Esc)</button>
+    <button class="btn primary tiny" id="projExit" type="button">Выйти</button>
   </div>
   <div class="proj-scroll" id="projScroll"><article class="letter proj-letter" id="projText"></article></div>
   <div class="proj-progress"><i id="projBar"></i></div>
@@ -615,14 +745,16 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
+<script src="config.js"></script>
 <script>
 (function () {
   'use strict';
-  var SLOTS = 37;
+  var SLOTS=37, LETTER_MAX=24;
   var LS_CFG='koza.config.v1', LS_WORDS='koza.words.v1', LS_CACHE='koza.cache.v1', LS_SEED='koza.seeded.v1',
-      LS_SND='koza.sound.v1', LS_VIEW='koza.view.v1', LS_VIEWS='koza.views.v1', LS_THEME='koza.theme';
+      LS_SND='koza.sound.v1', LS_VIEW='koza.view.v1', LS_VIEWS='koza.views.v1', LS_THEME='koza.theme', LS_TPL='koza.templates.v1';
   var $=function(id){return document.getElementById(id);};
   var REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOBILE=matchMedia('(max-width:860px)').matches;
 
   /* ================= утилиты ================= */
   function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
@@ -658,79 +790,503 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
   }
 
   /* ================= конфиг ================= */
+  var SHARED=window.KOZA_CONFIG||{};
   var cfg=Object.assign({endpoint:'',adminToken:'',poll:3000,lock:false,passcode:'koza2027'},load(LS_CFG,{}));
+  if(SHARED.endpoint)cfg.endpoint=String(SHARED.endpoint).trim();
+  if(SHARED.adminToken&&!cfg.adminToken)cfg.adminToken=String(SHARED.adminToken).trim();
   function setCfg(p){cfg=Object.assign({},cfg,p);save(LS_CFG,cfg);}
 
-  /* ================= шаблоны: 24 + 13 = 37 мест ================= */
-  var TEMPLATES=[
-    {id:'home',name:'Домашний',tag:'дом, кот, холодец',
-      letter:{title:'Письмо Козе',blocks:[
-        {t:'salute',s:'Дорогая Коза!'},
-        {t:'p',s:'Пишет тебе наш {{1}} стол. Мы собрались, чтобы проводить {{2}} декабрь и устроить {{3}} вечер.'},
-        {t:'p',s:'Спасибо этому году за {{4}} сон, за {{5}} чай и за {{6}} отпуск.'},
-        {t:'p',s:'А теперь наши просьбы. Мы люди простые, нам много не надо:'},
-        {t:'ul',items:[
-          'чтобы у каждого из нас был {{7}} дом;','чтобы в холодильнике всегда лежал {{8}} холодец;',
-          'чтобы будильник был {{9}};','чтобы кот был {{10}};','чтобы телефон показывал только {{11}} прогноз;',
-          'чтобы за окном шёл {{12}} снег;','чтобы нас ждал {{13}} чемодан;','чтобы каждый тост был {{14}};',
-          'чтобы плед был {{15}};','чтобы чайник был {{16}};','чтобы интернет был {{17}};','чтобы лифт был {{18}};',
-          'чтобы понедельник был {{19}};','чтобы мандарин был {{20}};','чтобы серпантин был {{21}};',
-          'чтобы февраль был {{22}};','чтобы в доме всегда был {{23}} свет.']},
-        {t:'p',s:'Ме-е-ечта у нас одна: чтобы этот вечер мы вспомнили как {{24}} праздник.'},
-        {t:'p',s:'Обещаем не унывать и лезть вверх, даже если склон крутой. Ты же коза — ты доходишь туда, куда другие не доходят.'},
-        {t:'sign',s:'Твой народ. Ме-е-е.'}]},
-      answer:{title:'Ответ Козы',blocks:[
-        {t:'p',s:'Ме-е-е. Письмо получила. Список прочитала, слезу пустила.'},
-        {t:'p',s:'Выдаю вам 2027 год по месяцам. Расписываться не надо, просто забирайте:'},
-        {t:'p',s:'январь — {{25}}, февраль — {{26}}, март — {{27}}, апрель — {{28}}, май — {{29}}, июнь — {{30}}, июль — {{31}}, август — {{32}}, сентябрь — {{33}}, октябрь — {{34}}, ноябрь — {{35}}, декабрь — {{36}}.'},
-        {t:'p',s:'И весь {{37}} год — ваш.'},
-        {t:'sign',s:'Ме-е-е. Коза.'}]}},
-    {id:'road',name:'Дорожный',tag:'отпуск, море, поезд',
-      letter:{title:'Письмо Козе',blocks:[
-        {t:'salute',s:'Дорогая Коза!'},
-        {t:'p',s:'Пишет тебе наш {{1}} стол. Мы весь год мечтали про {{2}} отпуск и про {{3}} океан.'},
-        {t:'p',s:'Просим на 2027-й, по пунктам:'},
-        {t:'ul',items:[
-          'чтобы на столе лежал {{4}} билет;','чтобы {{5}} чемодан собрался сам;','чтобы {{6}} паспорт не терялся;',
-          'чтобы {{7}} самолёт взлетел вовремя;','чтобы {{8}} поезд шёл без опозданий;',
-          'чтобы {{9}} отель оказался лучше, чем на фото;','чтобы {{10}} пляж был пустым;','чтобы {{11}} песок был тёплым;',
-          'чтобы {{12}} закат длился дольше;','чтобы {{13}} ветер был попутным;','чтобы {{14}} навигатор не врал;',
-          'чтобы {{15}} рюкзак влез под сиденье;','чтобы {{16}} костёр разгорелся с одной спички;',
-          'чтобы {{17}} гамак выдержал;','чтобы {{18}} шезлонг достался нам;','чтобы {{19}} багаж прилетел вместе с нами;',
-          'чтобы {{20}} вокзал пах пирожками;','чтобы {{21}} компас показывал на море;',
-          'чтобы {{22}} рассвет мы встретили не в пробке;','чтобы {{23}} август был длиннее.']},
-        {t:'p',s:'И чтобы этот {{24}} вечер мы запомнили надолго.'},
-        {t:'p',s:'Обещаем не унывать и лезть вверх, как ты умеешь. Ты же коза.'},
-        {t:'sign',s:'Твой народ. Ме-е-е.'}]},
-      answer:{title:'Ответ Козы',blocks:[
-        {t:'p',s:'Ме-е-е. Собираю вам чемодан на 2027-й. Кладу:'},
-        {t:'p',s:'{{25}} билет, {{26}} паспорт, {{27}} зонтик, {{28}} крем, {{29}} фонарик, {{30}} плед, {{31}} компас, {{32}} бутерброд, {{33}} мандарин, {{34}} дождевик, {{35}} свитер, {{36}} шарф.'},
-        {t:'p',s:'И на дно — {{37}} кипятильник.'},
-        {t:'sign',s:'Больше не влезет. Ме-е-е. Коза.'}]}},
-    {id:'table',name:'Застольный',tag:'шашлык, мангал, оливье',
-      letter:{title:'Письмо Козе',blocks:[
-        {t:'salute',s:'Дорогая Коза!'},
-        {t:'p',s:'Пишет тебе наш {{1}} стол. Мы весь вечер ждали {{2}} шашлык и {{3}} жульен.'},
-        {t:'p',s:'Просим на 2027-й:'},
-        {t:'ul',items:[
-          'чтобы {{4}} холодец дрожал как надо;','чтобы {{5}} оливье не закончился;','чтобы {{6}} мандарин чистился сам;',
-          'чтобы {{7}} бутерброд не падал маслом вниз;','чтобы {{8}} пирог поднялся;','чтобы {{9}} чай не остывал;',
-          'чтобы {{10}} кофе был крепким;','чтобы {{11}} компот не кончался;','чтобы {{12}} пряник был мягким;',
-          'чтобы {{13}} зефир не лип к рукам;','чтобы {{14}} мармелад блестел;','чтобы {{15}} шоколад не таял в кармане;',
-          'чтобы {{16}} сыр тянулся;','чтобы {{17}} борщ был горячим;','чтобы {{18}} плов удался;',
-          'чтобы {{19}} квас был холодным;','чтобы {{20}} мангал разжёгся с одной спички;',
-          'чтобы {{21}} дым шёл в другую сторону;','чтобы {{22}} соус подошёл ко всему;','чтобы {{23}} чайник не пустел.']},
-        {t:'p',s:'И чтобы этот {{24}} ужин мы вспоминали с улыбкой.'},
-        {t:'p',s:'Обещаем не унывать и лезть вверх, даже если склон крутой. Ты же коза.'},
-        {t:'sign',s:'Твой народ. Ме-е-е.'}]},
-      answer:{title:'Ответ Козы',blocks:[
-        {t:'p',s:'Ме-е-е. Утверждаю вам меню на 2027-й. Коза так решила:'},
-        {t:'p',s:'{{25}} завтрак, {{26}} обед, {{27}} полдник, {{28}} перекус, {{29}} десерт, {{30}} гарнир, {{31}} салат, {{32}} суп, {{33}} кисель, {{34}} лимонад, {{35}} морс, {{36}} сок.'},
-        {t:'p',s:'И {{37}} лёд — по вкусу.'},
-        {t:'sign',s:'Приятного года. Ме-е-е. Коза.'}]}}
+  /* ================= 13 заводских писем ================= */
+  var FACTORY=[
+{id:'home',name:'Домашний',tag:'дом, кот, холодец',
+letter:{title:'Письмо Козе',text:
+`! Дорогая Коза!
+Пишет тебе наш {{1}} стол. Мы собрались, чтобы проводить {{2}} декабрь и устроить {{3}} вечер.
+Спасибо этому году за {{4}} сон, за {{5}} чай и за {{6}} отпуск.
+А теперь наши просьбы. Мы люди простые, нам много не надо:
+- чтобы у каждого из нас был {{7}} дом;
+- чтобы в холодильнике всегда лежал {{8}} холодец;
+- чтобы будильник был {{9}};
+- чтобы кот был {{10}};
+- чтобы телефон показывал только {{11}} прогноз;
+- чтобы за окном шёл {{12}} снег;
+- чтобы нас ждал {{13}} чемодан;
+- чтобы каждый тост был {{14}};
+- чтобы плед был {{15}};
+- чтобы чайник был {{16}};
+- чтобы интернет был {{17}};
+- чтобы лифт был {{18}};
+- чтобы понедельник был {{19}};
+- чтобы мандарин был {{20}};
+- чтобы серпантин был {{21}};
+- чтобы февраль был {{22}};
+- чтобы в доме всегда был {{23}} свет.
+Ме-е-ечта у нас одна: чтобы этот вечер мы вспомнили как {{24}} праздник.
+Обещаем не унывать и лезть вверх, даже если склон крутой. Ты же коза — ты доходишь туда, куда другие не доходят.
+~ Твой народ. Ме-е-е.`},
+answer:{title:'Ответ Козы',text:
+`Ме-е-е. Письмо получила. Список прочитала, слезу пустила.
+Выдаю вам 2027 год по месяцам. Расписываться не надо, просто забирайте:
+январь — {{25}}, февраль — {{26}}, март — {{27}}, апрель — {{28}}, май — {{29}}, июнь — {{30}}, июль — {{31}}, август — {{32}}, сентябрь — {{33}}, октябрь — {{34}}, ноябрь — {{35}}, декабрь — {{36}}.
+И весь {{37}} год — ваш.
+~ Ме-е-е. Коза.`}},
+
+{id:'road',name:'Дорожный',tag:'отпуск, море, поезд',
+letter:{title:'Письмо Козе',text:
+`! Дорогая Коза!
+Пишет тебе наш {{1}} стол. Мы весь год мечтали про {{2}} отпуск и про {{3}} океан.
+Просим на 2027-й, по пунктам:
+- чтобы на столе лежал {{4}} билет;
+- чтобы {{5}} чемодан собрался сам;
+- чтобы {{6}} паспорт не терялся;
+- чтобы {{7}} самолёт взлетел вовремя;
+- чтобы {{8}} поезд шёл без опозданий;
+- чтобы {{9}} отель оказался лучше, чем на фото;
+- чтобы {{10}} пляж был пустым;
+- чтобы {{11}} песок был тёплым;
+- чтобы {{12}} закат длился дольше;
+- чтобы {{13}} ветер был попутным;
+- чтобы {{14}} навигатор не врал;
+- чтобы {{15}} рюкзак влез под сиденье;
+- чтобы {{16}} костёр разгорелся с одной спички;
+- чтобы {{17}} гамак выдержал;
+- чтобы {{18}} шезлонг достался нам;
+- чтобы {{19}} багаж прилетел вместе с нами;
+- чтобы {{20}} вокзал пах пирожками;
+- чтобы {{21}} компас показывал на море;
+- чтобы {{22}} рассвет мы встретили не в пробке;
+- чтобы {{23}} август был длиннее.
+И чтобы этот {{24}} вечер мы запомнили надолго.
+Обещаем не унывать и лезть вверх, как ты умеешь. Ты же коза.
+~ Твой народ. Ме-е-е.`},
+answer:{title:'Ответ Козы',text:
+`Ме-е-е. Собираю вам чемодан на 2027-й. Кладу:
+{{25}} билет, {{26}} паспорт, {{27}} зонтик, {{28}} крем, {{29}} фонарик, {{30}} плед, {{31}} компас, {{32}} бутерброд, {{33}} мандарин, {{34}} дождевик, {{35}} свитер, {{36}} шарф.
+И на дно — {{37}} кипятильник.
+~ Больше не влезет. Ме-е-е. Коза.`}},
+
+{id:'table',name:'Застольный',tag:'шашлык, мангал, оливье',
+letter:{title:'Письмо Козе',text:
+`! Дорогая Коза!
+Пишет тебе наш {{1}} стол. Мы весь вечер ждали {{2}} шашлык и {{3}} жульен.
+Просим на 2027-й:
+- чтобы {{4}} холодец дрожал как надо;
+- чтобы {{5}} оливье не закончился;
+- чтобы {{6}} мандарин чистился сам;
+- чтобы {{7}} бутерброд не падал маслом вниз;
+- чтобы {{8}} пирог поднялся;
+- чтобы {{9}} чай не остывал;
+- чтобы {{10}} кофе был крепким;
+- чтобы {{11}} компот не кончался;
+- чтобы {{12}} пряник был мягким;
+- чтобы {{13}} зефир не лип к рукам;
+- чтобы {{14}} мармелад блестел;
+- чтобы {{15}} шоколад не таял в кармане;
+- чтобы {{16}} сыр тянулся;
+- чтобы {{17}} борщ был горячим;
+- чтобы {{18}} плов удался;
+- чтобы {{19}} квас был холодным;
+- чтобы {{20}} мангал разжёгся с одной спички;
+- чтобы {{21}} дым шёл в другую сторону;
+- чтобы {{22}} соус подошёл ко всему;
+- чтобы {{23}} чайник не пустел.
+И чтобы этот {{24}} ужин мы вспоминали с улыбкой.
+Обещаем не унывать и лезть вверх, даже если склон крутой. Ты же коза.
+~ Твой народ. Ме-е-е.`},
+answer:{title:'Ответ Козы',text:
+`Ме-е-е. Утверждаю вам меню на 2027-й. Коза так решила:
+{{25}} завтрак, {{26}} обед, {{27}} полдник, {{28}} перекус, {{29}} десерт, {{30}} гарнир, {{31}} салат, {{32}} суп, {{33}} кисель, {{34}} лимонад, {{35}} морс, {{36}} сок.
+И {{37}} лёд — по вкусу.
+~ Приятного года. Ме-е-е. Коза.`}},
+
+{id:'winter',name:'Зимний',tag:'сугроб, каток, мороз',
+letter:{title:'Письмо Козе',text:
+`! Дорогая Коза!
+Пишет тебе наш {{1}} стол. Мы весь год ждали {{2}} декабрь и {{3}} снег.
+Просим на 2027-й, по-зимнему:
+- чтобы {{4}} сугроб был выше забора;
+- чтобы {{5}} мороз щипал только за нос;
+- чтобы {{6}} лёд держал;
+- чтобы {{7}} каток залили ровно;
+- чтобы {{8}} конёк точился сам;
+- чтобы {{9}} склон был крутым;
+- чтобы {{10}} шарф не разматывался;
+- чтобы {{11}} валенок не промок;
+- чтобы {{12}} иней рисовал на окне;
+- чтобы {{13}} буран начался после праздников;
+- чтобы {{14}} плед грел;
+- чтобы {{15}} чайник не остывал;
+- чтобы {{16}} термос держал до утра;
+- чтобы {{17}} фонарь светил в темноте;
+- чтобы {{18}} двор был чистым;
+- чтобы {{19}} снеговик не растаял до утра;
+- чтобы {{20}} январь был добрым;
+- чтобы {{21}} февраль пролетел незаметно;
+- чтобы {{22}} март принёс тепло;
+- чтобы {{23}} апрель не подвёл.
+И чтобы этот {{24}} вечер мы вспоминали у тёплого окна.
+Обещаем не унывать и лезть вверх по любому склону. Ты же коза.
+~ Твой народ. Ме-е-е.`},
+answer:{title:'Ответ Козы',text:
+`Ме-е-е. Я коза, я по сугробам лазаю. Выдаю вам зиму по частям:
+{{25}} снег, {{26}} лёд, {{27}} мороз, {{28}} сугроб, {{29}} иней, {{30}} буран, {{31}} каток, {{32}} склон, {{33}} шарф, {{34}} валенок, {{35}} термос, {{36}} фонарь.
+И на посошок — {{37}} снегопад.
+~ Ме-е-е. Коза.`}},
+
+{id:'cinema',name:'Киношный',tag:'фильм, попкорн, диван',
+letter:{title:'Письмо Козе',text:
+`! Дорогая Коза!
+Пишет тебе наш {{1}} стол. Мы весь год смотрели {{2}} сериал и ждали {{3}} сеанс.
+Просим на 2027-й, как в хорошем кино:
+- чтобы {{4}} фильм не тормозил;
+- чтобы {{5}} попкорн не кончался;
+- чтобы {{6}} билет нашёлся в кармане;
+- чтобы {{7}} сеанс начался вовремя;
+- чтобы {{8}} экран был больше стены;
+- чтобы {{9}} диван не скрипел;
+- чтобы {{10}} плед не сползал;
+- чтобы {{11}} титр не бежал слишком быстро;
+- чтобы {{12}} сюжет не слили заранее;
+- чтобы {{13}} финал не разочаровал;
+- чтобы {{14}} саундтрек остался в голове;
+- чтобы {{15}} трейлер не показал всё лучшее;
+- чтобы {{16}} сериал продлили;
+- чтобы {{17}} сезон вышел целиком;
+- чтобы {{18}} проектор не перегрелся;
+- чтобы {{19}} звук шёл со всех сторон;
+- чтобы {{20}} субтитр не отставал;
+- чтобы {{21}} пульт лежал под рукой;
+- чтобы {{22}} интернет не подвисал;
+- чтобы {{23}} зал был тёмным.
+И чтобы этот {{24}} вечер мы пересматривали как любимую сцену.
+Обещаем не унывать и лезть вверх, даже если склон крутой. Ты же коза.
+~ Твой народ. Ме-е-е.`},
+answer:{title:'Ответ Козы',text:
+`Ме-е-е. Составляю вам программу на 2027-й. Свет гаснет:
+{{25}} трейлер, {{26}} зачин, {{27}} поворот, {{28}} диалог, {{29}} эпизод, {{30}} трюк, {{31}} танец, {{32}} дождь, {{33}} рассвет, {{34}} финал, {{35}} титр, {{36}} саундтрек.
+И после титров — {{37}} бонус.
+~ Ме-е-е. Коза.`}},
+
+{id:'music',name:'Музыкальный',tag:'припев, бит, концерт',
+letter:{title:'Письмо Козе',text:
+`! Дорогая Коза!
+Пишет тебе наш {{1}} стол. Мы весь год напевали {{2}} мотив и ждали {{3}} концерт.
+Просим на 2027-й, чтобы всё звучало:
+- чтобы {{4}} припев запоминался с первого раза;
+- чтобы {{5}} куплет не путался;
+- чтобы {{6}} бит попадал в ногу;
+- чтобы {{7}} бас не будил соседей;
+- чтобы {{8}} барабан не сбивался;
+- чтобы {{9}} синтезатор не фальшивил;
+- чтобы {{10}} плейлист не кончался;
+- чтобы {{11}} трек находился по двум словам;
+- чтобы {{12}} альбом выходил целиком;
+- чтобы {{13}} концерт был рядом;
+- чтобы {{14}} микрофон не фонил;
+- чтобы {{15}} аккорд брался сам;
+- чтобы {{16}} ритм не сбивался;
+- чтобы {{17}} винил не царапался;
+- чтобы {{18}} проигрыватель не заедал;
+- чтобы {{19}} наушник не терялся;
+- чтобы {{20}} зал танцевал до утра;
+- чтобы {{21}} хор слышался издалека;
+- чтобы {{22}} танцпол не пустел;
+- чтобы {{23}} финал звучал громко.
+И чтобы этот {{24}} вечер мы поставили на повтор.
+Обещаем не унывать и лезть вверх, как ты умеешь. Ты же коза.
+~ Твой народ. Ме-е-е.`},
+answer:{title:'Ответ Козы',text:
+`Ме-е-е. Собираю вам плейлист на 2027-й. Ставлю по порядку:
+{{25}} запев, {{26}} куплет, {{27}} припев, {{28}} проигрыш, {{29}} пассаж, {{30}} бас, {{31}} бит, {{32}} хор, {{33}} аккорд, {{34}} вокал, {{35}} финал, {{36}} бис.
+И на десерт — {{37}} хит.
+~ Ме-е-е. Коза.`}},
+
+{id:'cat',name:'Про кота',tag:'кот, клубок, подоконник',
+letter:{title:'Письмо Козе',text:
+`! Дорогая Коза!
+Пишет тебе наш {{1}} стол. У нас тут {{2}} кот и {{3}} клубок.
+Просим на 2027-й, по-кошачьи:
+- чтобы {{4}} кот был сыт;
+- чтобы {{5}} хвост не путался под ногами;
+- чтобы {{6}} клубок не раскатывался;
+- чтобы {{7}} подоконник был тёплым;
+- чтобы {{8}} диван пережил когти;
+- чтобы {{9}} корм не кончался;
+- чтобы {{10}} лоток убирался сам;
+- чтобы {{11}} ошейник не терялся;
+- чтобы {{12}} пакет шуршал вовремя;
+- чтобы {{13}} валенок остался цел;
+- чтобы {{14}} шкаф не падал;
+- чтобы {{15}} цветок выжил;
+- чтобы {{16}} провод лежал скучно;
+- чтобы {{17}} мячик находился;
+- чтобы {{18}} домик стоял устойчиво;
+- чтобы {{19}} плед был в шерсти только наполовину;
+- чтобы {{20}} будильник не будил раньше кота;
+- чтобы {{21}} сон длился до обеда;
+- чтобы {{22}} стол не пустел;
+- чтобы {{23}} вечер был тихим.
+И чтобы этот {{24}} кот признал нас своими.
+Обещаем не унывать и лезть вверх, даже если склон крутой. Ты же коза.
+~ Твой народ. Ме-е-е.`},
+answer:{title:'Ответ Козы',text:
+`Ме-е-е. Я коза, я с котами в хороших отношениях. Выдаю вам год по-кошачьи:
+{{25}} сон, {{26}} клубок, {{27}} подоконник, {{28}} пакет, {{29}} мячик, {{30}} домик, {{31}} корм, {{32}} плед, {{33}} валенок, {{34}} шкаф, {{35}} хвост, {{36}} ус.
+И главное — {{37}} зевок.
+~ Ме-е-е. Коза.`}},
+
+{id:'space',name:'Космический',tag:'телескоп, орбита, салют',
+letter:{title:'Письмо Козе',text:
+`! Дорогая Коза!
+Пишет тебе наш {{1}} стол. Мы весь год смотрели в {{2}} телескоп и ждали {{3}} запуск.
+Просим на 2027-й, по-космически:
+- чтобы {{4}} космос был ближе;
+- чтобы {{5}} спутник не сбивался;
+- чтобы {{6}} метеорит пролетел мимо;
+- чтобы {{7}} телескоп показывал кольца;
+- чтобы {{8}} скафандр не жал;
+- чтобы {{9}} кратер был неглубоким;
+- чтобы {{10}} астероид не мешал;
+- чтобы {{11}} космодром работал без задержек;
+- чтобы {{12}} шлем не запотевал;
+- чтобы {{13}} иллюминатор был чистым;
+- чтобы {{14}} звездолёт заправлялся сам;
+- чтобы {{15}} Марс оказался тёплым;
+- чтобы {{16}} Юпитер не пугал;
+- чтобы {{17}} Сатурн давал кольца напрокат;
+- чтобы {{18}} Плутон не обижался;
+- чтобы {{19}} сигнал доходил быстро;
+- чтобы {{20}} вход был мягким;
+- чтобы {{21}} груз не улетал;
+- чтобы {{22}} компас не сходил с ума;
+- чтобы {{23}} возврат был мягким.
+И чтобы этот {{24}} вечер мы вспоминали как первый выход на орбиту.
+Обещаем не унывать и лезть вверх, даже если склон крутой. Ты же коза.
+~ Твой народ. Ме-е-е.`},
+answer:{title:'Ответ Козы',text:
+`Ме-е-е. Составляю вам полётный план на 2027-й:
+{{25}} разгон, {{26}} виток, {{27}} обзор, {{28}} снимок, {{29}} сигнал, {{30}} курс, {{31}} разворот, {{32}} тормоз, {{33}} спуск, {{34}} парашют, {{35}} грунт, {{36}} отчёт.
+И напоследок — {{37}} салют.
+~ Ме-е-е. Коза.`}},
+
+{id:'dacha',name:'Дачный',tag:'гамак, мангал, урожай',
+letter:{title:'Письмо Козе',text:
+`! Дорогая Коза!
+Пишет тебе наш {{1}} стол. Мы весь год мечтали про {{2}} гамак и {{3}} урожай.
+Просим на 2027-й, по-дачному:
+- чтобы {{4}} забор стоял ровно;
+- чтобы {{5}} шланг дотягивался;
+- чтобы {{6}} мангал разжигался с одной спички;
+- чтобы {{7}} гамак выдерживал;
+- чтобы {{8}} парник не перегревался;
+- чтобы {{9}} урожай убирался сам;
+- чтобы {{10}} сарай не скрипел;
+- чтобы {{11}} чердак был сухим;
+- чтобы {{12}} погреб не затапливало;
+- чтобы {{13}} триммер заводился;
+- чтобы {{14}} секатор не тупился;
+- чтобы {{15}} шезлонг не ломался;
+- чтобы {{16}} зонт не улетал;
+- чтобы {{17}} самовар кипел вовремя;
+- чтобы {{18}} комар облетал стороной;
+- чтобы {{19}} дождь шёл ночью;
+- чтобы {{20}} сорняк рос медленнее;
+- чтобы {{21}} помидор краснел быстрее;
+- чтобы {{22}} костёр дымил в другую сторону;
+- чтобы {{23}} закат длился дольше.
+И чтобы этот {{24}} вечер мы повторяли каждое лето.
+Обещаем не унывать и лезть вверх, как ты умеешь. Ты же коза.
+~ Твой народ. Ме-е-е.`},
+answer:{title:'Ответ Козы',text:
+`Ме-е-е. Выдаю вам дачный набор на 2027-й:
+{{25}} шланг, {{26}} секатор, {{27}} триммер, {{28}} гамак, {{29}} зонт, {{30}} самовар, {{31}} мангал, {{32}} парник, {{33}} погреб, {{34}} чердак, {{35}} сарай, {{36}} забор.
+И на дорожку — {{37}} урожай.
+~ Ме-е-е. Коза.`}},
+
+{id:'morning',name:'Утренний',tag:'кофе, будильник, трамвай',
+letter:{title:'Письмо Козе',text:
+`! Дорогая Коза!
+Пишет тебе наш {{1}} стол. Мы весь год боролись за {{2}} сон и {{3}} завтрак.
+Просим на 2027-й, чтобы утро было добрым:
+- чтобы {{4}} будильник звонил позже;
+- чтобы {{5}} кофе не убегал;
+- чтобы {{6}} тост не подгорал;
+- чтобы {{7}} завтрак готовился сам;
+- чтобы {{8}} душ был тёплым;
+- чтобы {{9}} халат висел рядом;
+- чтобы {{10}} тапок находился сразу;
+- чтобы {{11}} подоконник был тёплым;
+- чтобы {{12}} рассвет был нежным;
+- чтобы {{13}} трамвай приходил вовремя;
+- чтобы {{14}} автобус не уходил из-под носа;
+- чтобы {{15}} лифт ехал без остановок;
+- чтобы {{16}} светофор горел зелёным;
+- чтобы {{17}} троллейбус не ждал;
+- чтобы {{18}} переход был коротким;
+- чтобы {{19}} рюкзак собирался сам;
+- чтобы {{20}} зонт не забывался;
+- чтобы {{21}} ключ лежал на месте;
+- чтобы {{22}} чайник закипал быстрее;
+- чтобы {{23}} понедельник начинался мягко.
+И чтобы этот {{24}} вечер заканчивался вовремя.
+Обещаем не унывать и лезть вверх, даже если склон крутой. Ты же коза.
+~ Твой народ. Ме-е-е.`},
+answer:{title:'Ответ Козы',text:
+`Ме-е-е. Расписываю вам утро на 2027-й по порядку:
+{{25}} будильник, {{26}} зевок, {{27}} душ, {{28}} халат, {{29}} тапок, {{30}} кофе, {{31}} тост, {{32}} завтрак, {{33}} ключ, {{34}} зонт, {{35}} трамвай, {{36}} светофор.
+И напоследок — {{37}} выходной.
+~ Ме-е-е. Коза.`}},
+
+{id:'game',name:'Игровой',tag:'уровень, рекорд, кубок',
+letter:{title:'Письмо Козе',text:
+`! Дорогая Коза!
+Пишет тебе наш {{1}} стол. Мы весь год копили {{2}} рекорд и ждали {{3}} уровень.
+Просим на 2027-й, чтобы всё проходилось:
+- чтобы {{4}} джойстик не залипал;
+- чтобы {{5}} уровень проходился;
+- чтобы {{6}} барьер брался с первого раза;
+- чтобы {{7}} рекорд держался;
+- чтобы {{8}} пиксель не бился;
+- чтобы {{9}} кубик выпадал нужной стороной;
+- чтобы {{10}} конь ходил как надо;
+- чтобы {{11}} слон видел далеко;
+- чтобы {{12}} ферзь не подставлялся;
+- чтобы {{13}} пазл сходился;
+- чтобы {{14}} турнир собирался;
+- чтобы {{15}} счёт рос;
+- чтобы {{16}} приз доставался нам;
+- чтобы {{17}} экран не бликовал;
+- чтобы {{18}} чит-код работал;
+- чтобы {{19}} прогресс не слетал;
+- чтобы {{20}} пинг был низким;
+- чтобы {{21}} таймер не подгонял;
+- чтобы {{22}} бонус выпадал чаще;
+- чтобы {{23}} финал открывался.
+И чтобы этот {{24}} вечер мы прошли на высшем уровне.
+Обещаем не унывать и лезть вверх, как ты умеешь. Ты же коза.
+~ Твой народ. Ме-е-е.`},
+answer:{title:'Ответ Козы',text:
+`Ме-е-е. Выдаю вам прохождение года:
+{{25}} старт, {{26}} разбег, {{27}} прыжок, {{28}} бонус, {{29}} уровень, {{30}} рекорд, {{31}} приз, {{32}} кубок, {{33}} ход, {{34}} конь, {{35}} ферзь, {{36}} пазл.
+И в конце — {{37}} финал.
+~ Ме-е-е. Коза.`}},
+
+{id:'fairy',name:'Сказочный',tag:'сундук, посох, ковёр-самолёт',
+letter:{title:'Письмо Козе',text:
+`! Дорогая Коза!
+Пишет тебе наш {{1}} стол. Мы весь год искали {{2}} ключ и {{3}} сундук.
+Просим на 2027-й, как в доброй сказке:
+- чтобы {{4}} сундук открывался;
+- чтобы {{5}} ковёр-самолёт заводился;
+- чтобы {{6}} сапог не жал;
+- чтобы {{7}} клубок показывал дорогу;
+- чтобы {{8}} посох не ломался;
+- чтобы {{9}} котёл варил сам;
+- чтобы {{10}} замок был виден издалека;
+- чтобы {{11}} мост не разводился;
+- чтобы {{12}} трон не пустовал;
+- чтобы {{13}} свиток читался легко;
+- чтобы {{14}} фонарь светил в лесу;
+- чтобы {{15}} ключ подходил;
+- чтобы {{16}} перстень не терялся;
+- чтобы {{17}} колпак сидел ровно;
+- чтобы {{18}} плащ не цеплялся;
+- чтобы {{19}} мёд был сладким;
+- чтобы {{20}} пирог не кончался;
+- чтобы {{21}} ручей показывал брод;
+- чтобы {{22}} ветер нёс в нужную сторону;
+- чтобы {{23}} рассвет наступал вовремя.
+И чтобы этот {{24}} вечер рассказывали как добрую сказку.
+Обещаем не унывать и лезть вверх, даже если склон крутой. Ты же коза.
+~ Твой народ. Ме-е-е.`},
+answer:{title:'Ответ Козы',text:
+`Ме-е-е. Я коза, я в сказках бывала. Выдаю вам сюжет на 2027-й:
+{{25}} зачин, {{26}} путь, {{27}} лес, {{28}} мост, {{29}} ключ, {{30}} сундук, {{31}} посох, {{32}} сапог, {{33}} ковёр-самолёт, {{34}} пир, {{35}} салют, {{36}} подарок.
+И в конце — {{37}} смех.
+~ Ме-е-е. Коза.`}},
+
+{id:'weather',name:'Прогноз',tag:'ветер, прибой, штиль',
+letter:{title:'Письмо Козе',text:
+`! Дорогая Коза!
+Пишет тебе наш {{1}} стол. Мы весь год читали {{2}} прогноз и ждали {{3}} прибой.
+Просим на 2027-й, по погоде:
+- чтобы {{4}} ветер был попутным;
+- чтобы {{5}} дождь шёл ночью;
+- чтобы {{6}} гром гремел не над нами;
+- чтобы {{7}} ливень заканчивался быстро;
+- чтобы {{8}} град обходил стороной;
+- чтобы {{9}} туман рассеивался к обеду;
+- чтобы {{10}} мороз держался только в январе;
+- чтобы {{11}} зной приходил к морю;
+- чтобы {{12}} листопад был золотым;
+- чтобы {{13}} рассвет мы успевали увидеть;
+- чтобы {{14}} закат не спешил;
+- чтобы {{15}} прибой был тёплым;
+- чтобы {{16}} циклон проходил мимо;
+- чтобы {{17}} антициклон задерживался;
+- чтобы {{18}} барометр не пугал;
+- чтобы {{19}} зонт открывался вовремя;
+- чтобы {{20}} снег выпадал в срок;
+- чтобы {{21}} иней рисовал узоры;
+- чтобы {{22}} ручей не выходил из берегов;
+- чтобы {{23}} небосвод был ясным.
+И чтобы этот {{24}} вечер запомнился как самый ясный день.
+Обещаем не унывать и лезть вверх, как ты умеешь. Ты же коза.
+~ Твой народ. Ме-е-е.`},
+answer:{title:'Ответ Козы',text:
+`Ме-е-е. Я коза, я погоду знаю. Вот вам прогноз на 2027-й:
+{{25}} ветер, {{26}} дождь, {{27}} гром, {{28}} ливень, {{29}} град, {{30}} туман, {{31}} мороз, {{32}} зной, {{33}} листопад, {{34}} рассвет, {{35}} закат, {{36}} прибой.
+И главное — {{37}} штиль.
+~ Ме-е-е. Коза.`}}
   ];
 
-  var REVIEW=/^(.*(уволен|увольн|сокращ|лишн|ненужн|бывш|прощальн|последн|покойн|умер|нищ|бедн).*)$/i;
+  /* ================= хранилище шаблонов ================= */
+  var tplStore=load(LS_TPL,{overrides:{},custom:[]});
+  if(!tplStore||typeof tplStore!=='object')tplStore={overrides:{},custom:[]};
+  if(!tplStore.overrides)tplStore.overrides={};
+  if(!Array.isArray(tplStore.custom))tplStore.custom=[];
+  function saveTpl(){save(LS_TPL,tplStore);}
+  function effTemplates(){
+    var out=FACTORY.map(function(f){
+      var o=tplStore.overrides[f.id];
+      if(!o)return{id:f.id,name:f.name,tag:f.tag,letter:f.letter,answer:f.answer,edited:false,custom:false};
+      return{id:f.id,name:o.name||f.name,tag:o.tag||f.tag,letter:o.letter,answer:o.answer,edited:true,custom:false};
+    });
+    tplStore.custom.forEach(function(c){
+      out.push({id:c.id,name:c.name||'Свой вариант',tag:c.tag||'свой текст',letter:c.letter,answer:c.answer,edited:false,custom:true});
+    });
+    return out;
+  }
+  function getTpl(id){var a=effTemplates();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return a[0];}
+  function factoryOf(id){for(var i=0;i<FACTORY.length;i++)if(FACTORY[i].id===id)return FACTORY[i];return null;}
+
+  function parseText(txt){
+    var blocks=[],list=null;
+    String(txt||'').split(/\r?\n/).forEach(function(raw){
+      var line=raw.trim();
+      if(!line){list=null;return;}
+      var c=line.charAt(0);
+      if(c==='!'){list=null;blocks.push({t:'salute',s:line.slice(1).trim()});return;}
+      if(c==='~'){list=null;blocks.push({t:'sign',s:line.slice(1).trim()});return;}
+      if(c==='-'){if(!list){list={t:'ul',items:[]};blocks.push(list);}list.items.push(line.slice(1).trim());return;}
+      list=null;blocks.push({t:'p',s:line});
+    });
+    return blocks;
+  }
+  function slotsIn(txt){
+    var out=[],m,re=/\{\{(\d+)\}\}/g;
+    while((m=re.exec(String(txt||''))))out.push(+m[1]);
+    return out;
+  }
+  function checkPart(txt,from,to){
+    var used=slotsIn(txt),seen={},dupes=[],out=[],missing=[];
+    used.forEach(function(n){if(seen[n])dupes.push(n);seen[n]=1;if(n<from||n>to)out.push(n);});
+    for(var i=from;i<=to;i++)if(!seen[i])missing.push(i);
+    return{count:used.length,need:to-from+1,dupes:dupes,out:out,missing:missing,
+      ok:!dupes.length&&!out.length&&!missing.length};
+  }
+
+  var REVIEW=/(уволен|увольн|сокращ|лишн|ненужн|бывш|прощальн|последн|покойн|умер|нищ|бедн)/i;
   function needsReview(w){return REVIEW.test(String(w||'').toLowerCase());}
   var BAD=/(ху[йеёияью]|пизд|еб[аоуиылн]|заеб|бля|сук[аи]|мудак|мудил|гандон|залуп|дроч|пид[оа]р|пидар|говн|жоп|ссан|мраз)/i;
   function validateWord(raw){
@@ -750,9 +1306,9 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     return '<span class="blank" data-slot="'+n+'" title="Место №'+n+' свободно"><i>'+n+'</i> ‗‗‗‗</span>';
   }
   function inline(s,words){return esc(s).replace(/\{\{(\d+)\}\}/g,function(_,n){return slotHTML(+n,words);});}
-  function renderBlocks(part,words){
-    var h='<section class="sec"><div class="ltitle">'+esc(part.title)+'</div>';
-    part.blocks.forEach(function(b){
+  function renderPart(part,words){
+    var blocks=parseText(part.text),h='<section class="sec"><div class="ltitle">'+esc(part.title||'')+'</div>';
+    blocks.forEach(function(b){
       if(b.t==='ul')h+='<ul>'+b.items.map(function(i){return '<li>'+inline(i,words)+'</li>';}).join('')+'</ul>';
       else h+='<p class="'+(b.t==='salute'?'lp salute':b.t==='sign'?'lp sign':'lp')+'">'+inline(b.s,words)+'</p>';
     });
@@ -762,8 +1318,8 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     function line(s){return s.replace(/\{\{(\d+)\}\}/g,function(_,n){
       for(var i=0;i<words.length;i++)if(words[i].n===+n)return words[i].word.toUpperCase();
       return '______(№'+n+')';});}
-    var out=part.title.toUpperCase()+'\n\n';
-    part.blocks.forEach(function(b){
+    var out=(part.title||'').toUpperCase()+'\n\n';
+    parseText(part.text).forEach(function(b){
       if(b.t==='ul'){b.items.forEach(function(i){out+='— '+line(i)+'\n';});out+='\n';}
       else out+=line(b.s)+'\n\n';
     });
@@ -776,7 +1332,7 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     return s;
   }
 
-  /* ================= хранилище ================= */
+  /* ================= слова ================= */
   var SEED_W=['пушистый','мстительный','гламурный','бетонный','влюблённый','дерзкий','философский',
               'наглый','сонный','бархатный','торжественный','ехидный','космический','упрямый'];
   var SEED_N=['Аня','Сергей','Марина','Дима','Оля','Паша','Катя','Игорь','Лена','Тимур','Настя','Вова','Юля','Артём'];
@@ -787,31 +1343,24 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     on:function(fn){this.listeners.push(fn);},
     emit:function(){for(var i=0;i<this.listeners.length;i++){try{this.listeners[i]();}catch(e){}}},
     init:function(){
-      var self=this;
-      clearInterval(this.timer);
+      var self=this;clearInterval(this.timer);
       this.status.mode=cfg.endpoint?'remote':'local';
       if(!this.channel&&window.BroadcastChannel){
         try{this.channel=new BroadcastChannel('koza-words');
           this.channel.onmessage=function(e){
             if(self.status.mode!=='local'||!e.data||e.data.type!=='words')return;
-            self.words=renumber(e.data.words||[]);self.status.lastSync=Date.now();self.emit();
-          };}catch(e){}
+            self.words=renumber(e.data.words||[]);self.status.lastSync=Date.now();self.emit();};}catch(e){}
       }
-      if(!this.storageBound){
-        this.storageBound=true;
+      if(!this.storageBound){this.storageBound=true;
         window.addEventListener('storage',function(e){
-          if(e.key===LS_WORDS&&self.status.mode==='local'){self.words=renumber(load(LS_WORDS,[]));self.status.lastSync=Date.now();self.emit();}
-        });
-      }
+          if(e.key===LS_WORDS&&self.status.mode==='local'){self.words=renumber(load(LS_WORDS,[]));self.status.lastSync=Date.now();self.emit();}});}
       if(this.status.mode==='local'){
         var existing=load(LS_WORDS,null);
         if(existing===null&&!load(LS_SEED,false)){
           var now=Date.now();
-          this.words=SEED_W.map(function(w,i){
-            return{id:uid(),n:i+1,word:w,name:SEED_N[i],ts:now-(SEED_W.length-i)*92000,token:'seed-'+i,flag:0};
-          });
+          this.words=SEED_W.map(function(w,i){return{id:uid(),n:i+1,word:w,name:SEED_N[i],ts:now-(SEED_W.length-i)*92000,token:'seed-'+i,flag:0};});
           save(LS_SEED,true);save(LS_WORDS,this.words);
-        } else this.words=renumber(existing||[]);
+        }else this.words=renumber(existing||[]);
         this.status.online=true;this.status.lastSync=Date.now();this.emit();
         return Promise.resolve();
       }
@@ -826,20 +1375,16 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
         if(!r||!r.ok)throw new Error(r&&r.error||'плохой ответ');
         self.words=renumber(r.words||[]);self.rev=r.rev||0;save(LS_CACHE,self.words);
         self.status.online=true;self.status.error=null;self.status.lastSync=Date.now();self.busy=false;self.emit();
-      }).catch(function(err){
-        self.busy=false;self.status.online=false;self.status.error=err.message;self.emit();
-      });
+      }).catch(function(err){self.busy=false;self.status.online=false;self.status.error=err.message;self.emit();});
     },
     replaceAll:function(next){
-      var prev=this.words.slice();
-      this.words=renumber(next.slice());
+      var prev=this.words.slice();this.words=renumber(next.slice());
       if(this.status.mode==='local'){
         save(LS_WORDS,this.words);
         if(this.channel){try{this.channel.postMessage({type:'words',words:this.words});}catch(e){}}
         this.status.lastSync=Date.now();this.emit();return Promise.resolve();
       }
-      this.status.lastSync=Date.now();this.emit();
-      return this.pushSave(prev,0);
+      this.status.lastSync=Date.now();this.emit();return this.pushSave(prev,0);
     },
     pushSave:function(prev,attempt){
       var self=this;
@@ -861,8 +1406,7 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
   };
   function getJSON(url){
     return fetch(url,{method:'GET',redirect:'follow'}).then(function(r){
-      if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
-    }).catch(function(){return jsonp(url);});
+      if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).catch(function(){return jsonp(url);});
   }
   function jsonp(url){
     return new Promise(function(res,rej){
@@ -879,7 +1423,7 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
       body:JSON.stringify(payload)}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});
   }
 
-  /* ================= единый rAF-тикер ================= */
+  /* ================= тикер / звук / снег / коза ================= */
   var Ticker={subs:[],raf:0,last:0,on:false,
     add:function(fn){this.subs.push(fn);if(!this.on)this.start();},
     start:function(){if(this.on)return;this.on=true;this.last=performance.now();var self=this;
@@ -888,22 +1432,15 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
         self.raf=requestAnimationFrame(step);}
       this.raf=requestAnimationFrame(step);}
   };
-
-  /* ================= звук ================= */
   var Snd={ctx:null,master:null,enabled:load(LS_SND,true)!==false,
     ensure:function(){
       if(!this.ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
         try{this.ctx=new AC();this.master=this.ctx.createGain();this.master.gain.value=this.enabled?.5:0;this.master.connect(this.ctx.destination);}catch(e){return;}}
-      if(this.ctx.state==='suspended')this.ctx.resume();
-    },
+      if(this.ctx.state==='suspended')this.ctx.resume();},
     set:function(on){this.enabled=on;save(LS_SND,on);if(this.master)this.master.gain.value=on?.5:0;if(on)this.ensure();},
-    note:function(f,at,dur,type,vol){
-      var c=this.ctx,o=c.createOscillator(),g=c.createGain();
-      o.type=type||'sine';o.frequency.value=f;
-      g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol||.3,at+.012);
-      g.gain.exponentialRampToValueAtTime(.0001,at+dur);
-      o.connect(g);g.connect(this.master);o.start(at);o.stop(at+dur+.03);
-    },
+    note:function(f,at,dur,type,vol){var c=this.ctx,o=c.createOscillator(),g=c.createGain();
+      o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol||.3,at+.012);
+      g.gain.exponentialRampToValueAtTime(.0001,at+dur);o.connect(g);g.connect(this.master);o.start(at);o.stop(at+dur+.03);},
     play:function(n){
       if(!this.enabled)return;this.ensure();if(!this.ctx)return;
       var t=this.ctx.currentTime+.01,self=this;
@@ -914,8 +1451,6 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
       else if(n==='error')this.note(200,t,.18,'sawtooth',.16);
     }
   };
-
-  /* ================= снег ================= */
   var Snow={cv:$('snow'),ctx:null,parts:[],density:70,w:0,h:0,dpr:1,
     init:function(){this.ctx=this.cv.getContext('2d');if(REDUCED)this.density=0;this.resize();
       var self=this;window.addEventListener('resize',debounce(function(){self.resize();},160));
@@ -938,16 +1473,13 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
         if(p.x<-8)p.x=this.w+6;else if(p.x>this.w+8)p.x=-6;
         c.beginPath();c.fillStyle='rgba('+p.c+','+p.a+')';c.arc(p.x,p.y,p.r,0,6.2832);c.fill();}}
   };
-
-  /* ================= фоновая коза ================= */
   var Goat={el:$('goat'),x:80,y:300,tx:80,ty:300,dir:1,mode:'pause',t:900,speed:0,phase:0,W:0,H:0,w:0,h:0,paused:false,
     init:function(){var self=this;this.measure();this.x=this.W*.2;this.y=this.H*.7;this.tx=this.x;this.ty=this.y;
       Ticker.add(function(dt){self.tick(dt);});
-      window.addEventListener('resize',debounce(function(){self.measure();self.clampPos();},160));
-      this.render();},
+      window.addEventListener('resize',debounce(function(){self.measure();self.clampPos();},160));this.render();},
     measure:function(){this.W=window.innerWidth;this.H=window.innerHeight;this.w=this.el.offsetWidth||100;this.h=this.el.offsetHeight||84;},
-    clampPos:function(){this.x=clamp(this.x,6,Math.max(6,this.W-this.w-6));this.y=clamp(this.y,70,Math.max(70,this.H-this.h-6));},
-    pick:function(){this.tx=6+Math.random()*Math.max(6,this.W-this.w-12);this.ty=70+Math.random()*Math.max(6,this.H-this.h-82);},
+    clampPos:function(){this.x=clamp(this.x,6,Math.max(6,this.W-this.w-6));this.y=clamp(this.y,66,Math.max(66,this.H-this.h-6));},
+    pick:function(){this.tx=6+Math.random()*Math.max(6,this.W-this.w-12);this.ty=66+Math.random()*Math.max(6,this.H-this.h-78);},
     choose:function(){var r=Math.random();
       if(r<.5){this.mode='walk';this.pick();this.t=1100+Math.random()*1900;}
       else if(r<.68){this.mode='dash';this.pick();this.t=400+Math.random()*500;}
@@ -967,7 +1499,7 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
       this.phase+=dt/1000*(this.mode==='dash'?13:7);this.render();
     },
     render:function(){
-      var span=Math.max(1,this.H-this.h-70),norm=clamp((this.y-70)/span,0,1);
+      var span=Math.max(1,this.H-this.h-66),norm=clamp((this.y-66)/span,0,1);
       var depth=.6+.5*norm,tilt=(this.mode==='dash'?-4*this.dir:0)+Math.sin(this.phase)*(this.speed>2?1.5:.5);
       var bob=Math.sin(this.phase*2)*(this.speed>2?1.5:.4);
       this.el.style.opacity=(.10+.16*norm).toFixed(3);
@@ -977,7 +1509,7 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     }
   };
 
-  /* ================= QR (без внешних сервисов) ================= */
+  /* ================= QR ================= */
   var QR=(function(){
     var EXP=new Uint8Array(512),LOG=new Uint8Array(256);
     (function(){var x=1;for(var i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&0x100)x^=0x11D;}
@@ -993,16 +1525,14 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
       data.forEach(function(b){var f=b^res.shift();res.push(0);div.forEach(function(c,i){res[i]^=mul(c,f);});});return res;}
     function utf8(s){var out=[],i,c;for(i=0;i<s.length;i++){c=s.charCodeAt(i);
       if(c<0x80)out.push(c);
-      else if(c<0x800){out.push(0xC0|(c>>6),0x80|(c&63));}
-      else if(c>=0xD800&&c<=0xDBFF&&i+1<s.length){var c2=s.charCodeAt(++i);var cp=0x10000+((c-0xD800)<<10)+(c2-0xDC00);
+      else if(c<0x800)out.push(0xC0|(c>>6),0x80|(c&63));
+      else if(c>=0xD800&&c<=0xDBFF&&i+1<s.length){var c2=s.charCodeAt(++i),cp=0x10000+((c-0xD800)<<10)+(c2-0xDC00);
         out.push(0xF0|(cp>>18),0x80|((cp>>12)&63),0x80|((cp>>6)&63),0x80|(cp&63));}
       else out.push(0xE0|(c>>12),0x80|((c>>6)&63),0x80|(c&63));}
       return out;}
-    function alignPos(v,size){if(v===1)return[];var na=Math.floor(v/7)+2;
-      var step=Math.ceil((v*4+4)/(na*2-2))*2,res=[6];
+    function alignPos(v,size){if(v===1)return[];var na=Math.floor(v/7)+2,step=Math.ceil((v*4+4)/(na*2-2))*2,res=[6];
       for(var p=size-7;res.length<na;p-=step)res.splice(1,0,p);return res;}
     function bit(v,i){return ((v>>>i)&1)!==0;}
-
     function make(text){
       var bytes=utf8(text),ver=0,v;
       for(v=1;v<=10;v++){var cc=v<=9?8:16;if(4+cc+bytes.length*8<=dataCw(v)*8){ver=v;break;}}
@@ -1012,26 +1542,16 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
       append(4,4);append(bytes.length,ver<=9?8:16);
       bytes.forEach(function(b){append(b,8);});
       var cap=dataCw(ver)*8;
-      append(0,Math.min(4,cap-bb.length));
-      append(0,(8-bb.length%8)%8);
+      append(0,Math.min(4,cap-bb.length));append(0,(8-bb.length%8)%8);
       for(var pad=0xEC;bb.length<cap;pad^=0xEC^0x11)append(pad,8);
       var data=[];for(i=0;i<bb.length;i+=8){var b=0;for(j=0;j<8;j++)b=(b<<1)|bb[i+j];data.push(b);}
-
       var nb=BLK[ver-1],ecl=ECC[ver-1],raw=Math.floor(rawModules(ver)/8);
       var numShort=nb-raw%nb,shortLen=Math.floor(raw/nb),div=divisor(ecl),blocks=[],k=0;
-      for(i=0;i<nb;i++){
-        var dat=data.slice(k,k+shortLen-ecl+(i<numShort?0:1));k+=dat.length;
-        var ecc=remainder(dat,div);
-        if(i<numShort)dat.push(0);
-        blocks.push(dat.concat(ecc));
-      }
+      for(i=0;i<nb;i++){var dat=data.slice(k,k+shortLen-ecl+(i<numShort?0:1));k+=dat.length;
+        var ecc=remainder(dat,div);if(i<numShort)dat.push(0);blocks.push(dat.concat(ecc));}
       var cw=[];
-      for(i=0;i<blocks[0].length;i++){
-        for(j=0;j<blocks.length;j++){
-          if(i!==shortLen-ecl||j>=numShort)cw.push(blocks[j][i]);
-        }
-      }
-
+      for(i=0;i<blocks[0].length;i++)for(j=0;j<blocks.length;j++)
+        if(i!==shortLen-ecl||j>=numShort)cw.push(blocks[j][i]);
       var size=ver*4+17,mods=[],fn=[];
       for(i=0;i<size;i++){var r1=[],r2=[];for(j=0;j<size;j++){r1.push(false);r2.push(false);}mods.push(r1);fn.push(r2);}
       function setF(x,y,d){if(x<0||y<0||x>=size||y>=size)return;mods[y][x]=d;fn[y][x]=true;}
@@ -1043,13 +1563,12 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
       for(i=0;i<ap.length;i++)for(j=0;j<ap.length;j++){
         if((i===0&&j===0)||(i===0&&j===ap.length-1)||(i===ap.length-1&&j===0))continue;
         for(var dy2=-2;dy2<=2;dy2++)for(var dx2=-2;dx2<=2;dx2++)
-          setF(ap[i]+dx2,ap[j]+dy2,Math.max(Math.abs(dx2),Math.abs(dy2))!==1);
-      }
+          setF(ap[i]+dx2,ap[j]+dy2,Math.max(Math.abs(dx2),Math.abs(dy2))!==1);}
       function drawFormat(mask,target){
         var d=(1<<3)|mask,rem=d,q;
         for(q=0;q<10;q++)rem=(rem<<1)^((rem>>>9)*0x537);
         var bits=((d<<10)|rem)^0x5412,t=target||mods;
-        function sf(x,y,val){t[y][x]=val;if(target===null||!target)fn[y][x]=true;}
+        function sf(x,y,val){t[y][x]=val;if(!target)fn[y][x]=true;}
         for(q=0;q<=5;q++)sf(8,q,bit(bits,q));
         sf(8,7,bit(bits,6));sf(8,8,bit(bits,7));sf(7,8,bit(bits,8));
         for(q=9;q<15;q++)sf(14-q,8,bit(bits,q));
@@ -1058,33 +1577,20 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
         sf(8,size-8,true);
       }
       drawFormat(0,null);
-      if(ver>=7){
-        var rem2=ver;for(i=0;i<12;i++)rem2=(rem2<<1)^((rem2>>>11)*0x1F25);
+      if(ver>=7){var rem2=ver;for(i=0;i<12;i++)rem2=(rem2<<1)^((rem2>>>11)*0x1F25);
         var vb=(ver<<12)|rem2;
-        for(i=0;i<18;i++){var a=size-11+i%3,b2=Math.floor(i/3);setF(a,b2,bit(vb,i));setF(b2,a,bit(vb,i));}
-      }
+        for(i=0;i<18;i++){var a=size-11+i%3,b2=Math.floor(i/3);setF(a,b2,bit(vb,i));setF(b2,a,bit(vb,i));}}
       var idx=0;
       for(var right=size-1;right>=1;right-=2){
         if(right===6)right=5;
-        for(var vert=0;vert<size;vert++){
-          for(j=0;j<2;j++){
-            var x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;
-            if(!fn[y][x]&&idx<cw.length*8){mods[y][x]=bit(cw[idx>>>3],7-(idx&7));idx++;}
-          }
-        }
+        for(var vert=0;vert<size;vert++)for(j=0;j<2;j++){
+          var x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;
+          if(!fn[y][x]&&idx<cw.length*8){mods[y][x]=bit(cw[idx>>>3],7-(idx&7));idx++;}}
       }
-      function maskFn(m,x,y){
-        switch(m){
-          case 0:return (x+y)%2===0;
-          case 1:return y%2===0;
-          case 2:return x%3===0;
-          case 3:return (x+y)%3===0;
-          case 4:return (Math.floor(x/3)+Math.floor(y/2))%2===0;
-          case 5:return (x*y)%2+(x*y)%3===0;
-          case 6:return ((x*y)%2+(x*y)%3)%2===0;
-          default:return ((x+y)%2+(x*y)%3)%2===0;
-        }
-      }
+      function maskFn(m,x,y){switch(m){
+        case 0:return (x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;case 3:return (x+y)%3===0;
+        case 4:return (Math.floor(x/3)+Math.floor(y/2))%2===0;case 5:return (x*y)%2+(x*y)%3===0;
+        case 6:return ((x*y)%2+(x*y)%3)%2===0;default:return ((x+y)%2+(x*y)%3)%2===0;}}
       function penalty(g){
         var p=0,x,y,run,cur,dark=0;
         for(y=0;y<size;y++){run=1;cur=g[y][0];
@@ -1093,17 +1599,17 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
         for(x=0;x<size;x++){run=1;cur=g[0][x];
           for(y=1;y<size;y++){if(g[y][x]===cur)run++;else{if(run>=5)p+=3+(run-5);run=1;cur=g[y][x];}}
           if(run>=5)p+=3+(run-5);}
-        for(y=0;y<size-1;y++)for(x=0;x<size-1;x++){
-          var c0=g[y][x];if(c0===g[y][x+1]&&c0===g[y+1][x]&&c0===g[y+1][x+1])p+=3;}
-        var pat1=[true,false,true,true,true,false,true,false,false,false,false];
-        var pat2=[false,false,false,false,true,false,true,true,true,false,true];
-        function match(get,len){var c=0;
-          for(var s=0;s<=len-11;s++){var ok1=true,ok2=true;
-            for(var t=0;t<11;t++){var val=get(s+t);if(val!==pat1[t])ok1=false;if(val!==pat2[t])ok2=false;}
-            if(ok1)c++;if(ok2)c++;}
+        for(y=0;y<size-1;y++)for(x=0;x<size-1;x++){var c0=g[y][x];
+          if(c0===g[y][x+1]&&c0===g[y+1][x]&&c0===g[y+1][x+1])p+=3;}
+        var p1=[true,false,true,true,true,false,true,false,false,false,false],
+            p2=[false,false,false,false,true,false,true,true,true,false,true];
+        function match(get){var c=0;
+          for(var s=0;s<=size-11;s++){var o1=true,o2=true;
+            for(var t=0;t<11;t++){var val=get(s+t);if(val!==p1[t])o1=false;if(val!==p2[t])o2=false;}
+            if(o1)c++;if(o2)c++;}
           return c;}
-        for(y=0;y<size;y++)(function(y){p+=40*match(function(t){return g[y][t];},size);})(y);
-        for(x=0;x<size;x++)(function(x){p+=40*match(function(t){return g[t][x];},size);})(x);
+        for(y=0;y<size;y++)(function(y){p+=40*match(function(t){return g[y][t];});})(y);
+        for(x=0;x<size;x++)(function(x){p+=40*match(function(t){return g[t][x];});})(x);
         for(y=0;y<size;y++)for(x=0;x<size;x++)if(g[y][x])dark++;
         var total=size*size;
         p+=(Math.ceil(Math.abs(dark*20-total*10)/total)-1)*10;
@@ -1114,46 +1620,44 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
         var g=mods.map(function(row){return row.slice();});
         for(var y2=0;y2<size;y2++)for(var x2=0;x2<size;x2++)if(!fn[y2][x2]&&maskFn(m,x2,y2))g[y2][x2]=!g[y2][x2];
         drawFormat(m,g);
-        var sc=penalty(g);
-        if(sc<bestScore){bestScore=sc;best=g;}
+        var sc=penalty(g);if(sc<bestScore){bestScore=sc;best=g;}
       }
       return best;
     }
-
     function draw(canvas,text,px){
       var m=make(text),n=m.length,q=4,total=n+q*2;
-      var scale=Math.max(2,Math.floor(px/total)),dim=scale*total;
-      var dpr=Math.min(2,window.devicePixelRatio||1);
+      var scale=Math.max(2,Math.floor(px/total)),dim=scale*total,dpr=Math.min(2,window.devicePixelRatio||1);
       canvas.width=dim*dpr;canvas.height=dim*dpr;canvas.style.width=dim+'px';canvas.style.height=dim+'px';
       var c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
-      c.fillStyle='#FFF4E6';c.fillRect(0,0,dim,dim);
-      c.fillStyle='#170E26';
+      c.fillStyle='#FFF4E6';c.fillRect(0,0,dim,dim);c.fillStyle='#170E26';
       for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(m[y][x])c.fillRect((x+q)*scale,(y+q)*scale,scale,scale);
       return canvas;
     }
-    return {draw:draw};
+    return{draw:draw};
   })();
 
-  /* ================= состояние пульта ================= */
-  var DEF={variant:'home',theme:'night',size:20,lh:1.7,glow:55,hl:true,num:true,snow:70,blur:26,scroll:28,tab:'both'};
+  /* ================= состояние ================= */
+  var DEF={variant:'home',theme:'night',size:MOBILE?16:20,lh:1.7,glow:55,hl:true,num:true,snow:MOBILE?46:70,blur:26,scroll:28,tab:'both'};
   var view=Object.assign({},DEF,load(LS_VIEW,{}));
   var ui={q:'',filter:'all',sort:'order',sel:{},drawerId:null,known:{},playing:false,dragging:false};
+  var ed={id:null,part:'letter',draft:null};
 
-  function tpl(){for(var i=0;i<TEMPLATES.length;i++)if(TEMPLATES[i].id===view.variant)return TEMPLATES[i];return TEMPLATES[0];}
+  function tpl(){return getTpl(view.variant);}
 
   /* ================= отрисовка ================= */
   var C=2*Math.PI*52;
   function renderLetter(){
     var t=tpl(),w=Store.words,h='';
-    if(view.tab!=='answer')h+=renderBlocks(t.letter,w);
-    if(view.tab!=='letter')h+=renderBlocks(t.answer,w);
+    if(view.tab!=='answer')h+=renderPart(t.letter,w);
+    if(view.tab!=='letter')h+=renderPart(t.answer,w);
     $('letterBox').innerHTML=h;
     $('letterTitle').textContent=view.tab==='letter'?'Письмо Козе':view.tab==='answer'?'Ответ Козы':'Письмо Козе + Ответ Козы';
+    $('tplInfo').textContent=t.name+(t.custom?' · свой вариант':t.edited?' · изменён':' · заводской')+' · '+t.tag;
     if(!$('proj').hidden)renderProj();
   }
   function renderProj(){
     var t=tpl(),w=Store.words;
-    $('projText').innerHTML=renderBlocks(t.letter,w)+renderBlocks(t.answer,w);
+    $('projText').innerHTML=renderPart(t.letter,w)+renderPart(t.answer,w);
     $('projText').style.setProperty('--lsize',$('projSize').value+'px');
     $('projText').style.setProperty('--lh','1.75');
     $('projText').style.setProperty('--wglow',(view.glow/100).toFixed(2));
@@ -1174,7 +1678,7 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
   function renderWords(){
     if(ui.dragging)return;
     var arr=visible(),list=$('wordList'),drag=canDrag(),scroll=list.scrollTop;
-    $('dragHint').textContent=drag?'Тяни за ⠿ — порядок = номера в письме':'Перетаскивание доступно в «Порядке письма» без поиска';
+    $('dragHint').textContent=drag?'Тяни за ⠿ — порядок = номера в письме':'Перетаскивание — в «Порядке письма» без поиска';
     $('wordsEmpty').hidden=arr.length>0;
     $('wordsEmpty').textContent=Store.words.length?'Ничего не найдено по этому фильтру.':'Пока ни одного слова. Как только гость отправит слово — оно появится здесь.';
     list.innerHTML=arr.map(function(w){
@@ -1220,10 +1724,11 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     $('countSub').textContent=n===0?'Ждём первое слово.':n>=SLOTS?'Письмо укомплектовано. Можно читать.':'До полного письма '+(SLOTS-n)+' '+plural(SLOTS-n,'слово','слова','слов')+'.';
     var st=Store.status,p=$('statusPill');
     p.className='pill '+(st.mode==='local'?'soft':st.online?'ok':'bad');
-    p.querySelector('span').textContent=st.mode==='local'?'локальный режим':st.online?'Sheets · '+ago(st.lastSync):'нет связи · кэш';
+    p.querySelector('span').textContent=st.mode==='local'?'локально':st.online?'Sheets · '+ago(st.lastSync):'нет связи · кэш';
     $('demoPill').hidden=!(st.mode==='local'&&w.some(function(x){return String(x.token).indexOf('seed-')===0;}));
     renderWords();renderLetter();paintTicker();
     if(ui.drawerId)renderDrawer(false);
+    if(!$('edModal').hidden)edPreview();
   }
   function detectArrivals(){
     var w=Store.words,fresh=[];
@@ -1235,7 +1740,7 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     ui.known={};w.forEach(function(x){ui.known[x.id]=1;});
   }
 
-  /* ================= мутации ================= */
+  /* ================= мутации слов ================= */
   function commit(next,label){
     Store.replaceAll(next).then(function(){if(label)toast(label,'ok');})
       .catch(function(e){toast('Не сохранилось: '+e.message,'bad');});
@@ -1255,18 +1760,14 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     toast('Удалено: '+backup.length,'warn',{label:'Вернуть',fn:function(){
       var cur=Store.words.slice();
       backup.sort(function(a,b){return a.i-b.i;}).forEach(function(b){cur.splice(Math.min(b.i,cur.length),0,b.item);});
-      commit(cur,'Возвращено');
-    }});
+      commit(cur,'Возвращено');}});
   }
 
   /* ================= карточка слова ================= */
   function openDrawer(id){ui.drawerId=id;$('drawer').hidden=false;renderDrawer(true);Snd.play('click');}
   function closeDrawer(){ui.drawerId=null;$('drawer').hidden=true;}
   function renderDrawer(force){
-    if(!force){
-      var ae=document.activeElement;
-      if(ae&&$('drawerBody').contains(ae)&&(ae.tagName==='INPUT'))return;
-    }
+    if(!force){var ae=document.activeElement;if(ae&&$('drawerBody').contains(ae)&&ae.tagName==='INPUT')return;}
     var w=null;Store.words.forEach(function(x){if(x.id===ui.drawerId)w=x;});
     if(!w){closeDrawer();return;}
     $('drawerBody').innerHTML=
@@ -1289,20 +1790,114 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
       var v=validateWord($('dEdit').value);
       if(!v.ok){$('dMsg').textContent=v.error;$('dMsg').className='msg bad';Snd.play('error');return;}
       var arr=Store.words.slice(),i=indexOf(arr,ui.drawerId);
-      arr[i]=Object.assign({},arr[i],{word:v.value});commit(arr,'Слово заменено');Snd.play('submit');
-    });
+      arr[i]=Object.assign({},arr[i],{word:v.value});commit(arr,'Слово заменено');Snd.play('submit');});
     $('dFlag').addEventListener('click',function(){
       var arr=Store.words.slice(),i=indexOf(arr,ui.drawerId);
-      arr[i]=Object.assign({},arr[i],{flag:arr[i].flag?0:1});commit(arr);
-    });
+      arr[i]=Object.assign({},arr[i],{flag:arr[i].flag?0:1});commit(arr);});
     $('dMove').addEventListener('click',function(){move(ui.drawerId,(+$('dPos').value||1)-1);});
     $('dDel').addEventListener('click',function(){var id=ui.drawerId;closeDrawer();removeIds([id]);});
+  }
+
+  /* ================= редактор текста ================= */
+  function fillVariantSelects(){
+    var list=effTemplates();
+    var html=list.map(function(t){
+      var mark=t.custom?' ★':t.edited?' ✎':'';
+      return '<option value="'+t.id+'">'+esc(t.name)+mark+' — '+esc(t.tag)+'</option>';
+    }).join('');
+    $('variantSel').innerHTML=html;$('edVariant').innerHTML=html;
+    $('variantSel').value=view.variant;
+    if(!$('variantSel').value){view.variant=list[0].id;$('variantSel').value=view.variant;}
+  }
+  function edLoad(id){
+    var t=getTpl(id);
+    ed.id=t.id;
+    ed.draft={name:t.name,tag:t.tag,
+      letter:{title:t.letter.title,text:t.letter.text},
+      answer:{title:t.answer.title,text:t.answer.text}};
+    $('edVariant').value=t.id;$('edName').value=ed.draft.name;$('edTag').value=ed.draft.tag;
+    $('edDelete').disabled=!t.custom;
+    $('edFactory').disabled=!factoryOf(t.id);
+    edSyncPart();
+  }
+  function edSyncPart(){
+    var p=ed.draft[ed.part];
+    $('edTitle').value=p.title;$('edText').value=p.text;
+    var segs=$('edSeg').querySelectorAll('.seg-b');
+    for(var i=0;i<segs.length;i++)segs[i].classList.toggle('is-on',segs[i].getAttribute('data-part')===ed.part);
+    edPreview();
+  }
+  function edPreview(){
+    if(!ed.draft)return;
+    var w=Store.words;
+    $('edPreview').innerHTML=renderPart(ed.draft.letter,w)+renderPart(ed.draft.answer,w);
+    var cl=checkPart(ed.draft.letter.text,1,LETTER_MAX),ca=checkPart(ed.draft.answer.text,LETTER_MAX+1,SLOTS);
+    var h='';
+    h+='<span class="chk '+(cl.ok?'ok':'bad')+'">Письмо '+cl.count+'/'+cl.need+'</span>';
+    h+='<span class="chk '+(ca.ok?'ok':'bad')+'">Ответ '+ca.count+'/'+ca.need+'</span>';
+    if(cl.missing.length)h+='<span class="chk warn">нет мест: '+cl.missing.join(', ')+'</span>';
+    if(ca.missing.length)h+='<span class="chk warn">нет мест: '+ca.missing.join(', ')+'</span>';
+    if(cl.dupes.length||ca.dupes.length)h+='<span class="chk bad">повторы: '+cl.dupes.concat(ca.dupes).join(', ')+'</span>';
+    if(cl.out.length||ca.out.length)h+='<span class="chk bad">вне диапазона: '+cl.out.concat(ca.out).join(', ')+'</span>';
+    if(cl.ok&&ca.ok)h+='<span class="chk ok">все 37 мест на месте</span>';
+    $('edCheck').innerHTML=h;
+  }
+  function edOpen(){
+    $('edModal').hidden=false;fillVariantSelects();edLoad(view.variant);Snd.play('click');
+    setTimeout(function(){if(!MOBILE)$('edText').focus();},80);
+  }
+  function edSave(asNew){
+    if(!ed.draft)return;
+    ed.draft.name=$('edName').value.trim()||'Свой вариант';
+    ed.draft.tag=$('edTag').value.trim()||'свой текст';
+    ed.draft[ed.part].title=$('edTitle').value.trim()||(ed.part==='letter'?'Письмо Козе':'Ответ Козы');
+    ed.draft[ed.part].text=$('edText').value;
+    var cl=checkPart(ed.draft.letter.text,1,LETTER_MAX),ca=checkPart(ed.draft.answer.text,LETTER_MAX+1,SLOTS);
+    var payload={name:ed.draft.name,tag:ed.draft.tag,letter:ed.draft.letter,answer:ed.draft.answer};
+    if(asNew){
+      var id='c'+uid();
+      tplStore.custom.push(Object.assign({id:id},payload));
+      saveTpl();view.variant=id;save(LS_VIEW,view);
+      fillVariantSelects();edLoad(id);
+      toast('Новый вариант сохранён','ok');
+    }else{
+      if(factoryOf(ed.id)){tplStore.overrides[ed.id]=payload;}
+      else{
+        for(var i=0;i<tplStore.custom.length;i++)if(tplStore.custom[i].id===ed.id)
+          tplStore.custom[i]=Object.assign({id:ed.id},payload);
+      }
+      saveTpl();fillVariantSelects();
+      toast('Текст сохранён','ok');
+    }
+    if(!cl.ok||!ca.ok){
+      $('edMsg').textContent='Сохранено, но проверь места: часть слов может не попасть в текст.';
+      $('edMsg').className='msg warn';
+    }else{$('edMsg').textContent='Сохранено. Все 37 мест заполняются словами гостей.';$('edMsg').className='msg good';}
+    Snd.play('submit');paint();
+  }
+  function edInsert(){
+    var from=ed.part==='letter'?1:LETTER_MAX+1,to=ed.part==='letter'?LETTER_MAX:SLOTS;
+    var used=slotsIn($('edText').value),next=null;
+    for(var i=from;i<=to;i++)if(used.indexOf(i)<0){next=i;break;}
+    if(next===null){toast('Все места этой части уже расставлены','warn');return;}
+    var ta=$('edText'),s=ta.selectionStart||ta.value.length,e=ta.selectionEnd||s;
+    var token='{{'+next+'}}';
+    ta.value=ta.value.slice(0,s)+token+ta.value.slice(e);
+    ta.selectionStart=ta.selectionEnd=s+token.length;ta.focus();
+    ed.draft[ed.part].text=ta.value;edPreview();Snd.play('click');
+  }
+  function edRenumber(){
+    var from=ed.part==='letter'?1:LETTER_MAX+1,n=from;
+    var ta=$('edText');
+    ta.value=ta.value.replace(/\{\{(\d+)\}\}/g,function(){return '{{'+(n++)+'}}';});
+    ed.draft[ed.part].text=ta.value;edPreview();
+    toast('Места перенумерованы по порядку','ok');Snd.play('click');
   }
 
   /* ================= проекция ================= */
   function openProj(){$('proj').hidden=false;document.body.classList.add('noscroll');Goat.paused=true;renderProj();Snd.play('click');}
   function closeProj(){$('proj').hidden=true;document.body.classList.remove('noscroll');Goat.paused=false;setPlay(false);}
-  function setPlay(on){ui.playing=on;$('projPlay').textContent=on?'❚❚ Пауза':'▶ Пуск';$('playBtn').textContent=on?'❚❚ Пауза':'▶ Телепромптер';}
+  function setPlay(on){ui.playing=on;$('projPlay').textContent=on?'❚❚ Пауза':'▶ Пуск';$('playBtn').textContent=on?'❚❚ Пауза':'▶ Промптер';}
   function autoScroll(dt){
     var s=$('projScroll'),sp=(+$('projSpeed').value)*.9;
     s.scrollTop+=sp*dt/1000;
@@ -1311,7 +1906,6 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     if(max>0&&s.scrollTop>=max-1)setPlay(false);
   }
 
-  /* ================= модалка вопроса ================= */
   function ask(title,text,withInput,cb){
     $('askTitle').textContent=title;$('askText').textContent=text;
     $('askInput').hidden=!withInput;$('askInput').value='';$('askModal').hidden=false;
@@ -1319,11 +1913,7 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     $('askOk').onclick=function(){$('askModal').hidden=true;cb(withInput?$('askInput').value.trim():true);};
   }
 
-  /* ================= настройка письма ================= */
-  function buildVariants(){
-    $('variantSel').innerHTML=TEMPLATES.map(function(t){
-      return '<option value="'+t.id+'">'+t.name+' — '+t.tag+'</option>';}).join('');
-  }
+  /* ================= настройка ================= */
   function buildViews(){
     var vs=load(LS_VIEWS,[]);
     $('viewsSel').innerHTML='<option value="">Сохранённые виды</option>'+
@@ -1334,8 +1924,8 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     $('sizeR').value=view.size;$('lhR').value=view.lh;$('glowR').value=view.glow;
     $('hlT').checked=view.hl;$('numT').checked=view.num;
     $('snowR').value=view.snow;$('blurR').value=view.blur;$('scrollR').value=view.scroll;
-    $('projSize').value=clamp(view.size+14,22,72);$('projSpeed').value=view.scroll;
-    var segs=document.querySelectorAll('.seg-b');
+    $('projSize').value=clamp(view.size+14,20,72);$('projSpeed').value=view.scroll;
+    var segs=document.querySelectorAll('.letterwrap .seg-b');
     for(var i=0;i<segs.length;i++)segs[i].classList.toggle('is-on',segs[i].getAttribute('data-tab')===view.tab);
     applyView();
   }
@@ -1358,17 +1948,15 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
   /* ================= события ================= */
   function wire(){
     var guestUrl=new URL('index.html',location.href).href;
+    if(cfg.endpoint)guestUrl+=(guestUrl.indexOf('?')>=0?'&':'?')+'api='+encodeURIComponent(cfg.endpoint);
     $('guestLink').textContent=guestUrl;$('openLink').href=guestUrl;
-    try{QR.draw($('qrCanvas'),guestUrl,132);}
-    catch(e){$('qrCanvas').parentNode.style.display='none';}
+    try{QR.draw($('qrCanvas'),guestUrl,MOBILE?150:132);}catch(e){$('qrCanvas').parentNode.style.display='none';}
     $('qrDownBtn').addEventListener('click',function(){
-      try{
-        var c=document.createElement('canvas');QR.draw(c,guestUrl,600);
+      try{var c=document.createElement('canvas');QR.draw(c,guestUrl,600);
         var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='qr-pochta-kozy.png';
         document.body.appendChild(a);a.click();document.body.removeChild(a);
         toast('QR сохранён — можно печатать на столы','ok');
-      }catch(e){toast('QR не собрался: '+e.message,'bad');}
-    });
+      }catch(e){toast('QR не собрался: '+e.message,'bad');}});
     $('copyLinkBtn').addEventListener('click',function(){copyText(guestUrl);toast('Ссылка скопирована','ok');Snd.play('click');});
 
     var sb=$('soundBtn');
@@ -1388,14 +1976,13 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     $('snowR').addEventListener('input',function(){view.snow=+this.value;applyView();});
     $('blurR').addEventListener('input',function(){view.blur=+this.value;applyView();});
     $('scrollR').addEventListener('input',function(){view.scroll=+this.value;$('projSpeed').value=this.value;applyView();});
-    $('resetBtn').addEventListener('click',function(){view=Object.assign({},DEF);syncControls();toast('Настройки сброшены','ok');});
+    $('resetBtn').addEventListener('click',function(){view=Object.assign({},DEF,{variant:view.variant});syncControls();toast('Настройки сброшены','ok');});
     $('shuffleBtn').addEventListener('click',function(){
       var arr=Store.words.slice();if(arr.length<2){toast('Нечего перемешивать','warn');return;}
       var before=arr.slice();
       for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=arr[i];arr[i]=arr[j];arr[j]=t;}
       commit(arr);Snd.play('click');
-      toast('Слова перемешаны','warn',{label:'Вернуть',fn:function(){commit(before,'Порядок возвращён');}});
-    });
+      toast('Слова перемешаны','warn',{label:'Вернуть',fn:function(){commit(before,'Порядок возвращён');}});});
     $('playBtn').addEventListener('click',function(){if($('proj').hidden)openProj();setPlay(!ui.playing);});
     $('copyBtn').addEventListener('click',doCopy);
     $('copyBtn2').addEventListener('click',doCopy);
@@ -1408,7 +1995,7 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
       download('slova-kozy.csv',csv,'text/csv');toast('Файл .csv сохранён','ok');});
     $('printBtn').addEventListener('click',function(){window.print();});
 
-    var segs=document.querySelectorAll('.seg-b');
+    var segs=document.querySelectorAll('.letterwrap .seg-b');
     for(var i=0;i<segs.length;i++)(function(b){
       b.addEventListener('click',function(){view.tab=b.getAttribute('data-tab');syncControls();Snd.play('click');});
     })(segs[i]);
@@ -1420,14 +2007,11 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
       ask('Сохранить вид','Название для текущего поиска, фильтра и сортировки.',true,function(name){
         if(!name)return;
         var vs=load(LS_VIEWS,[]);vs.push({name:name,q:ui.q,filter:ui.filter,sort:ui.sort});
-        save(LS_VIEWS,vs);buildViews();toast('Вид сохранён','ok');
-      });
-    });
+        save(LS_VIEWS,vs);buildViews();toast('Вид сохранён','ok');});});
     $('viewsSel').addEventListener('change',function(){
       var vs=load(LS_VIEWS,[]),v=vs[+this.value];if(!v)return;
       ui.q=v.q;ui.filter=v.filter;ui.sort=v.sort;
-      $('q').value=v.q;$('filterSel').value=v.filter;$('sortSel').value=v.sort;renderWords();
-    });
+      $('q').value=v.q;$('filterSel').value=v.filter;$('sortSel').value=v.sort;renderWords();});
 
     $('wordList').addEventListener('click',function(e){
       var row=e.target.closest('.wrow');if(!row)return;
@@ -1435,8 +2019,7 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
       if(e.target.classList.contains('rowsel')){ui.sel[id]=e.target.checked;renderWords();return;}
       if(e.target.classList.contains('up')){move(id,indexOf(Store.words,id)-1);return;}
       if(e.target.classList.contains('down')){move(id,indexOf(Store.words,id)+1);return;}
-      openDrawer(id);
-    });
+      openDrawer(id);});
     $('selAll').addEventListener('change',function(){var on=this.checked;visible().forEach(function(w){ui.sel[w.id]=on;});renderWords();});
     $('bulkClear').addEventListener('click',function(){ui.sel={};$('selAll').checked=false;renderWords();});
     $('bulkDelete').addEventListener('click',function(){removeIds(Object.keys(ui.sel).filter(function(k){return ui.sel[k];}));});
@@ -1452,45 +2035,93 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
       var before=Store.words.slice();if(!before.length){toast('Список и так пуст','warn');return;}
       ask('Очистить все слова?','Удалится '+before.length+' слов. Действие можно отменить сразу после.',false,function(ok){
         if(!ok)return;ui.sel={};commit([], 'Все слова удалены');
-        toast('Слова удалены','warn',{label:'Вернуть всё',fn:function(){commit(before,'Всё возвращено');}});
-      });
-    });
+        toast('Слова удалены','warn',{label:'Вернуть всё',fn:function(){commit(before,'Всё возвращено');}});});});
 
     var dragId=null;
     $('wordList').addEventListener('dragstart',function(e){
       var row=e.target.closest('.wrow');if(!row||!canDrag()){e.preventDefault();return;}
       dragId=row.getAttribute('data-id');ui.dragging=true;row.classList.add('dragging');
-      e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId);}catch(err){}
-    });
+      e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId);}catch(err){}});
     $('wordList').addEventListener('dragover',function(e){
       if(!dragId)return;e.preventDefault();
       var row=e.target.closest('.wrow');if(!row)return;
       var ov=document.querySelectorAll('.wrow.over');for(var i=0;i<ov.length;i++)ov[i].classList.remove('over');
-      row.classList.add('over');
-    });
+      row.classList.add('over');});
     $('wordList').addEventListener('drop',function(e){
       if(!dragId)return;e.preventDefault();
       var row=e.target.closest('.wrow'),id=dragId;dragId=null;ui.dragging=false;
-      if(row)move(id,indexOf(Store.words,row.getAttribute('data-id')));else renderWords();
-    });
+      if(row)move(id,indexOf(Store.words,row.getAttribute('data-id')));else renderWords();});
     $('wordList').addEventListener('dragend',function(){
       dragId=null;ui.dragging=false;
       var el=document.querySelectorAll('.wrow.dragging,.wrow.over');
       for(var i=0;i<el.length;i++)el[i].classList.remove('dragging','over');
-      renderWords();
-    });
+      renderWords();});
 
     $('letterBox').addEventListener('click',function(e){
       var m=e.target.closest('[data-id]');
       if(m){openDrawer(m.getAttribute('data-id'));return;}
       var b=e.target.closest('.blank');
-      if(b)toast('Место №'+b.getAttribute('data-slot')+' ещё пустое','warn');
-    });
+      if(b)toast('Место №'+b.getAttribute('data-slot')+' ещё пустое','warn');});
     $('letterBox').addEventListener('keydown',function(e){
       if(e.key!=='Enter'&&e.key!==' ')return;
-      var m=e.target.closest('[data-id]');if(m){e.preventDefault();openDrawer(m.getAttribute('data-id'));}
+      var m=e.target.closest('[data-id]');if(m){e.preventDefault();openDrawer(m.getAttribute('data-id'));}});
+
+    /* редактор */
+    $('edOpenBtn').addEventListener('click',edOpen);
+    $('edOpenBtn2').addEventListener('click',edOpen);
+    $('edVariant').addEventListener('change',function(){edLoad(this.value);Snd.play('click');});
+    var edSegs=$('edSeg').querySelectorAll('.seg-b');
+    for(var s=0;s<edSegs.length;s++)(function(b){
+      b.addEventListener('click',function(){
+        ed.draft[ed.part].title=$('edTitle').value;ed.draft[ed.part].text=$('edText').value;
+        ed.part=b.getAttribute('data-part');edSyncPart();Snd.play('click');});
+    })(edSegs[s]);
+    $('edText').addEventListener('input',debounce(function(){
+      ed.draft[ed.part].text=$('edText').value;edPreview();},180));
+    $('edTitle').addEventListener('input',function(){ed.draft[ed.part].title=this.value;edPreview();});
+    $('edName').addEventListener('input',function(){ed.draft.name=this.value;});
+    $('edTag').addEventListener('input',function(){ed.draft.tag=this.value;});
+    $('edInsert').addEventListener('click',edInsert);
+    $('edRenum').addEventListener('click',edRenumber);
+    $('edFactory').addEventListener('click',function(){
+      var f=factoryOf(ed.id);if(!f){toast('У своего варианта нет заводского текста','warn');return;}
+      ask('Вернуть заводской текст?','Правки этого варианта будут заменены исходным текстом.',false,function(ok){
+        if(!ok)return;
+        if(tplStore.overrides[ed.id]){delete tplStore.overrides[ed.id];saveTpl();}
+        fillVariantSelects();edLoad(ed.id);paint();toast('Заводской текст возвращён','ok');});});
+    $('edCopy').addEventListener('click',function(){copyText($('edText').value);toast('Текст части скопирован','ok');});
+    $('edSave').addEventListener('click',function(){edSave(false);});
+    $('edSaveAs').addEventListener('click',function(){edSave(true);});
+    $('edDelete').addEventListener('click',function(){
+      var id=ed.id;if(!getTpl(id).custom){toast('Заводской вариант удалить нельзя — верни заводской текст','warn');return;}
+      ask('Удалить вариант?','Свой вариант «'+getTpl(id).name+'» будет удалён безвозвратно.',false,function(ok){
+        if(!ok)return;
+        tplStore.custom=tplStore.custom.filter(function(c){return c.id!==id;});saveTpl();
+        view.variant=FACTORY[0].id;save(LS_VIEW,view);
+        fillVariantSelects();edLoad(view.variant);syncControls();paint();toast('Вариант удалён','ok');});});
+    $('edExport').addEventListener('click',function(){
+      ed.draft[ed.part].title=$('edTitle').value;ed.draft[ed.part].text=$('edText').value;
+      var obj={name:$('edName').value.trim()||ed.draft.name,tag:$('edTag').value.trim()||ed.draft.tag,
+        letter:ed.draft.letter,answer:ed.draft.answer};
+      download('koza-variant.json',JSON.stringify(obj,null,2),'application/json');toast('Вариант выгружен в JSON','ok');});
+    $('edImport').addEventListener('click',function(){$('edFile').click();});
+    $('edFile').addEventListener('change',function(){
+      var f=this.files&&this.files[0];if(!f)return;
+      var rd=new FileReader();
+      rd.onload=function(){
+        try{
+          var o=JSON.parse(String(rd.result));
+          if(!o.letter||!o.answer||!o.letter.text||!o.answer.text)throw new Error('нет полей letter/answer');
+          var id='c'+uid();
+          tplStore.custom.push({id:id,name:o.name||'Импорт',tag:o.tag||'из файла',letter:o.letter,answer:o.answer});
+          saveTpl();view.variant=id;save(LS_VIEW,view);
+          fillVariantSelects();edLoad(id);syncControls();paint();toast('Вариант импортирован','ok');
+        }catch(err){toast('Не разобрал файл: '+err.message,'bad');}
+      };
+      rd.readAsText(f);this.value='';
     });
 
+    /* проекция */
     $('projBtn').addEventListener('click',openProj);
     $('projExit').addEventListener('click',closeProj);
     $('projPlay').addEventListener('click',function(){setPlay(!ui.playing);});
@@ -1500,8 +2131,6 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     $('projScroll').addEventListener('scroll',function(){
       var s=this,max=s.scrollHeight-s.clientHeight;
       $('projBar').style.width=(max>0?(s.scrollTop/max)*100:0)+'%';});
-    $('projText').addEventListener('click',function(e){
-      var m=e.target.closest('[data-id]');if(m)toast('№'+m.getAttribute('data-slot')+': '+m.textContent.replace(/\d+$/,''),'ok');});
 
     document.addEventListener('keydown',function(e){
       if(e.key==='Escape'){
@@ -1513,62 +2142,61 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
       if(!$('proj').hidden&&e.code==='Space'){e.preventDefault();setPlay(!ui.playing);}
       if(!$('proj').hidden&&(e.key==='ArrowUp'||e.key==='ArrowDown')){
         e.preventDefault();
-        var d=e.key==='ArrowDown'?5:-5;
-        $('projSpeed').value=clamp(+$('projSpeed').value+d,0,100);
-        $('projSpeed').dispatchEvent(new Event('input'));
-      }
+        $('projSpeed').value=clamp(+$('projSpeed').value+(e.key==='ArrowDown'?5:-5),0,100);
+        $('projSpeed').dispatchEvent(new Event('input'));}
+      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!$('edModal').hidden){e.preventDefault();edSave(false);}
     });
     document.addEventListener('click',function(e){
       if(e.target.hasAttribute&&e.target.hasAttribute('data-close')){
         var host=e.target.closest('.modal,.drawer');
         if(host&&host.id!=='gate'){host.hidden=true;if(host.id==='drawer')closeDrawer();}
-      }
-    });
+      }});
 
+    /* подключение */
     $('connBtn').addEventListener('click',function(){
       $('endpoint').value=cfg.endpoint;$('adminToken').value=cfg.adminToken;
       $('poll').value=Math.round(cfg.poll/1000);$('pollV').textContent=Math.round(cfg.poll/1000);
       $('lockT').checked=!!cfg.lock;$('passcode').value=cfg.passcode||'koza2027';
-      $('connMsg').textContent='';$('connMsg').className='msg';$('connModal').hidden=false;
-    });
+      $('connMsg').textContent='';$('connMsg').className='msg';$('connModal').hidden=false;});
     $('poll').addEventListener('input',function(){$('pollV').textContent=this.value;});
     $('connSave').addEventListener('click',function(){
       setCfg({endpoint:$('endpoint').value.trim(),adminToken:$('adminToken').value.trim(),
         poll:(+$('poll').value)*1000,lock:$('lockT').checked,passcode:$('passcode').value.trim()||'koza2027'});
-      $('connModal').hidden=true;toast('Настройки связи сохранены','ok');Store.init().then(paint);
-    });
+      $('connModal').hidden=true;toast('Настройки связи сохранены','ok');Store.init().then(paint);});
     $('connOff').addEventListener('click',function(){
       setCfg({endpoint:''});$('endpoint').value='';$('connModal').hidden=true;
-      toast('Включён локальный режим','warn');Store.init().then(paint);
-    });
+      toast('Включён локальный режим','warn');Store.init().then(paint);});
     $('connTest').addEventListener('click',function(){
       var url=$('endpoint').value.trim();
       if(!url){$('connMsg').textContent='Адрес пустой — это локальный режим.';$('connMsg').className='msg warn';return;}
       $('connMsg').textContent='Проверяю…';$('connMsg').className='msg';
+      cfg.endpoint=url;
       getJSON(url+(url.indexOf('?')>=0?'&':'?')+'action=state&t='+Date.now()).then(function(r){
         if(!r||!r.ok)throw new Error(r&&r.error||'плохой ответ');
         $('connMsg').textContent='Связь есть. В таблице '+(r.words||[]).length+' слов, ревизия '+r.rev+'.';
         $('connMsg').className='msg good';Snd.play('submit');
       }).catch(function(err){
         $('connMsg').textContent='Не отвечает: '+err.message+'. Проверь доступ «Все» и адрес /exec.';
-        $('connMsg').className='msg bad';Snd.play('error');
-      });
-    });
+        $('connMsg').className='msg bad';Snd.play('error');});});
   }
   function doCopy(){copyText(plainText(tpl(),Store.words,view.tab));toast('Текст письма скопирован','ok');Snd.play('click');}
 
   /* ================= старт ================= */
   function boot(){
     Snow.init();Goat.init();
-    buildVariants();buildViews();syncControls();wire();paint();
+    fillVariantSelects();buildViews();syncControls();wire();paint();
     Store.on(function(){detectArrivals();paint();});
     Store.init().then(paint);
     setInterval(paintAgo,1000);
     Ticker.add(function(dt){if(ui.playing)autoScroll(dt);});
+    window.addEventListener('resize',debounce(function(){
+      var m=matchMedia('(max-width:860px)').matches;
+      if(m!==MOBILE){MOBILE=m;document.documentElement.style.setProperty('--railH',m?'104px':'0px');}
+    },200));
   }
 
   if(cfg.lock&&sessionStorage.getItem('koza.gate')!=='1'){
-    Snow.init();Goat.init();buildVariants();buildViews();syncControls();
+    Snow.init();Goat.init();fillVariantSelects();buildViews();syncControls();
     $('gate').hidden=false;
     var tryGate=function(){
       if($('gateInput').value===(cfg.passcode||'koza2027')){
@@ -1580,7 +2208,7 @@ input[type=range]:focus-visible{outline:2px solid var(--a3);outline-offset:4px;b
     $('gateBtn').addEventListener('click',tryGate);
     $('gateInput').addEventListener('keydown',function(e){if(e.key==='Enter')tryGate();});
     setTimeout(function(){$('gateInput').focus();},60);
-  } else boot();
+  }else boot();
 })();
 </script>
 </body>
